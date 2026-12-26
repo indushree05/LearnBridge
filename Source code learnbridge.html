@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>LearnBridge</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF3FB;--sf:#FFFFFF;--tx:#0E1A33;--mu:#55627E;--g:#0B3D91;--gs:#E3ECFA;--bd:#C5D1E8;--wa:#B45F00;--rd:#D7263D;--ok:#1B8A4B;--on:#fff;--hl:#FFE14D;--line:rgba(11,61,145,.075);--fo:#D7263D;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0D1424;--sf:#141D33;--tx:#E6ECFA;--mu:#9AA8C9;--g:#8DB2FF;--gs:#1D2A48;--bd:#2B3B62;--wa:#FFC24D;--rd:#FF6B7D;--ok:#52D48A;--on:#0D1424;--line:rgba(141,178,255,.07);--fo:#FFE14D;color-scheme:dark}}
+*{box-sizing:border-box}html{height:100%}
+body{margin:0;min-height:100%;color:var(--tx);font:17px/1.6 "Source Sans 3","Noto Sans Devanagari","Noto Sans Kannada",system-ui,sans-serif;background-color:var(--bg);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+h1,h2,h3{font-family:Archivo,"Source Sans 3","Noto Sans Devanagari","Noto Sans Kannada",system-ui,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.15;margin:.2em 0 .4em}
+h1{font-size:clamp(1.9rem,4.2vw,2.6rem)}h2{font-size:1.35rem}h3{font-size:1.1rem}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--fo);outline-offset:2px}
+.app{display:block;min-height:100vh}
+nav{position:sticky;top:0;z-index:5;display:flex;align-items:flex-end;gap:2px;overflow-x:auto;white-space:nowrap;background:var(--g);color:#fff;padding:10px 16px 0;scrollbar-width:thin}
+nav b{display:flex;align-items:center;gap:10px;font:800 1.3rem Archivo,sans-serif;padding:0 18px 10px 0;flex-shrink:0}
+nav b::before{content:"";width:26px;height:14px;border:4px solid var(--hl);border-bottom:0;border-radius:14px 14px 0 0;flex-shrink:0}
+nav button{flex-shrink:0;background:rgba(255,255,255,.1);border:0;color:#E4ECFF;padding:9px 14px;border-radius:8px 8px 0 0;font-weight:600;font-size:.95rem}
+nav button:hover{background:rgba(255,255,255,.2);color:#fff}
+nav button.on{background:var(--bg);color:var(--g);font-weight:700;padding-top:11px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) nav{background:#1D2A48;color:#fff}:root:not([data-theme=light]) nav button.on{color:var(--tx)}}
+main{display:block;max-width:980px;margin:0 auto}
+header{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 24px 0}
+#menu{display:none!important}
+.pill{border-radius:3px;padding:2px 10px;font-size:.85rem;font-weight:700;border:1.5px solid var(--g);background:var(--sf);color:var(--g)}
+.pill.weak{border-color:var(--rd);color:var(--rd)}.pill.high{border-color:var(--ok);color:var(--ok)}
+.pill.off{background:var(--rd);border-color:var(--rd);color:#fff}
+section{padding:22px 24px 56px}
+.card{background:var(--sf);border:1.5px solid var(--bd);border-radius:4px;padding:20px 22px;margin:0 0 16px}
+.card.sub{border-left:6px solid var(--c,var(--g))}
+.card.sub h2,.card.sub h3{display:inline;background:linear-gradient(transparent 58%,color-mix(in srgb,var(--c,var(--g)) 40%,transparent) 58%);padding:0 3px;margin-left:-3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.card.sub .bar i{background:var(--c,var(--g))}
+.hero{background:#FFE14D;color:#1B1600;border-radius:2px;padding:24px 26px 26px;margin-bottom:22px;transform:rotate(-.4deg);box-shadow:3px 4px 0 rgba(14,26,51,.18)}
+.hero h1{font-size:clamp(2rem,5vw,2.9rem);margin:0 0 .25em}
+.hero h2{font-size:clamp(1.35rem,3vw,1.8rem)}
+.hero p{color:inherit;margin:.2em 0 1em}
+.hero .btn{background:#0B3D91;color:#fff;border-color:#0B3D91;font-size:1.02rem;padding:10px 22px}
+.hero .btn:hover{background:#1B1600;border-color:#1B1600}
+.hero .bar{background:rgba(27,22,0,.18)}.hero .bar i{background:#0B3D91}
+.btn{background:var(--g);color:var(--on);border:2px solid var(--g);border-radius:6px;padding:8px 18px;font-weight:700;transition:background .12s,color .12s}
+.btn:hover{background:var(--tx);border-color:var(--tx);color:var(--sf)}
+.btn.alt{background:transparent;color:var(--g)}
+.btn.alt:hover{background:var(--g);border-color:var(--g);color:var(--on)}
+.btn[disabled]{opacity:.4;cursor:not-allowed;pointer-events:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.grid .card{margin:0}
+.opt{display:block;width:100%;text-align:left;background:var(--sf);border:1.5px solid var(--bd);border-radius:4px;padding:11px 14px;margin:8px 0;font-weight:600;position:relative}
+.opt:hover{border-color:var(--g);background:var(--gs)}
+.opt.sel{border:2px solid var(--g);background:var(--gs)}
+.opt.ok{border:2px solid var(--ok);background:#E1F5E9;color:#0A3B1F;padding-right:44px}
+.opt.no{border:2px solid var(--rd);background:#FDE6E9;color:#6B0F1B;padding-right:44px;text-decoration:line-through;text-decoration-color:var(--rd)}
+.opt.ok::after,.opt.no::after{position:absolute;right:14px;top:50%;transform:translateY(-50%);font:700 1.4rem Archivo,sans-serif;text-decoration:none}
+.opt.ok::after{content:"\2713";color:var(--ok)}.opt.no::after{content:"\2717";color:var(--rd)}
+.bar{height:8px;background:var(--gs);border:1px solid var(--bd);border-radius:1px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--g);transition:width .3s}
+input,select,textarea{background:var(--sf);border:1.5px solid var(--bd);border-radius:4px;padding:9px 12px;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--g)}
+label{display:block;margin:12px 0 4px;font-weight:700}
+.msg{padding:10px 14px;border-radius:4px;margin:8px 0;max-width:85%}
+.msg.u{background:var(--g);color:var(--on);margin-left:auto}
+.msg.a{background:var(--sf);border:1.5px solid var(--bd);border-left:5px solid var(--rd)}
+.note{font-size:.9rem;color:var(--mu)}
+.tag{font-size:.8rem;font-weight:700;background:var(--sf);color:var(--tx);border:1.5px solid var(--bd);border-radius:3px;padding:0 8px;white-space:nowrap}
+pre{background:var(--gs);color:var(--tx);border:1px solid var(--bd);border-left:4px solid var(--g);padding:10px 14px;border-radius:2px;overflow:auto;font:.88rem/1.5 ui-monospace,Menlo,Consolas,monospace}
+.msg p{margin:.4em 0}
+details.card summary{cursor:pointer}
+@media(max-width:760px){section{padding:18px 14px 44px}header{padding:10px 14px 0}.hero{padding:20px}nav{padding:8px 10px 0}}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--bd)}th{background:var(--gs);color:var(--tx)}.scroll{overflow-x:auto}.pill.warn{border-color:var(--wa);color:var(--wa)}
+@media print{nav,header,.noprint{display:none!important}body{background:#fff}.hero{transform:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* left sidebar menu */
+.app{display:flex;align-items:flex-start}
+nav{flex:0 0 220px;width:220px;position:sticky;top:0;height:100vh;flex-direction:column;align-items:stretch;gap:4px;overflow-x:hidden;overflow-y:auto;white-space:normal;padding:16px 12px}
+nav b{padding:0 6px 14px}
+nav button{text-align:left;border-radius:8px;padding:10px 12px}
+nav button.on{padding-top:10px;background:var(--bg);color:var(--g)}
+main{flex:1;min-width:0;margin:0 auto}
+@media(max-width:760px){nav{flex-basis:128px;width:128px;padding:10px 6px}nav b{font-size:1rem;padding:0 4px 10px}nav button{font-size:.82rem;padding:8px}}
+
+/* ===== v3 visual system ===== */
+:root{--g:#1D4ED8;--gs:#E8EFFD;--bg:#F5F8FD;--bd:#D5DEEE;--r:14px;--sh:0 1px 2px rgba(15,35,80,.06),0 6px 18px rgba(15,35,80,.06)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--g:#8DB2FF;--gs:#1D2A48;--bg:#0D1424;--bd:#2B3B62;--sh:0 1px 2px rgba(0,0,0,.4)}}
+body{background-image:none;font-size:17px;line-height:1.6}
+h1{font-size:clamp(1.7rem,3.6vw,2.2rem);letter-spacing:-.02em}h2{font-size:1.3rem;margin-top:1.4em}h3{font-size:1.08rem}
+section{padding:24px 28px 64px;max-width:980px}
+.card{border:1px solid var(--bd);border-radius:var(--r);padding:20px 22px;margin:0 0 16px;box-shadow:var(--sh)}
+.card.sub{border-left:5px solid var(--c,var(--g))}
+.card.sub h2,.card.sub h3{background:none;padding:0;margin-left:0}
+.hero{background:linear-gradient(135deg,#1D4ED8,#0B2F8A);color:#fff;border-radius:var(--r);transform:none;box-shadow:var(--sh);padding:26px 28px}
+.hero .btn{background:#fff;color:#0B2F8A;border-color:#fff}.hero .btn:hover{background:#E8EFFD;border-color:#E8EFFD;color:#0B2F8A}
+.hero .bar{background:rgba(255,255,255,.25);border-color:transparent}.hero .bar i{background:#fff}
+.btn{border-radius:10px}.opt{border-radius:10px}input,select,textarea{border-radius:10px}
+.pill,.tag{border-radius:999px}.bar{border-radius:99px}.bar i{border-radius:99px}
+.msg{border-radius:12px}pre{border-radius:10px}
+nav{background:linear-gradient(180deg,#143A9E,#0B2F8A)}
+nav button{border-radius:10px;display:flex;gap:10px;align-items:center}
+nav button::before{content:"\2022";width:1.3em;text-align:center;flex-shrink:0}
+nav button[data-v=Dashboard]::before{content:"\1F3E0"}nav button[data-v=Diagnostic]::before{content:"\1F4DD"}nav button[data-v=Subjects]::before{content:"\1F4DA"}
+nav button[data-v=Plan]::before{content:"\1F9ED"}nav button[data-v=Tutor]::before{content:"\1F4AC"}nav button[data-v=Practice]::before{content:"\270F\FE0F"}
+nav button[data-v=KB]::before{content:"\1F50E"}nav button[data-v=Offline]::before{content:"\2B07\FE0F"}nav button[data-v=Ach]::before{content:"\1F3C6"}
+nav button[data-v=Career]::before{content:"\1F4BC"}nav button[data-v=Teacher]::before{content:"\1F9D1\200D\1F3EB"}nav button[data-v=Mesh]::before{content:"\1F4E1"}
+nav button[data-v=TeachBack]::before{content:"\1F393"}nav button[data-v=Action]::before{content:"\1F6E0\FE0F"}
+.kpi{font:800 1.9rem Archivo,sans-serif;line-height:1.1;margin:.1em 0}
+.why{border-left:4px solid var(--g);background:var(--gs);padding:8px 12px;border-radius:0 10px 10px 0;margin:10px 0 0}
+.status td:first-child{font-weight:700;white-space:nowrap}
+@media(max-width:760px){
+ nav{position:fixed;left:0;top:0;z-index:20;width:250px;flex-basis:auto;transform:translateX(-105%);transition:transform .2s;box-shadow:4px 0 24px rgba(0,0,0,.3)}
+ nav.open{transform:none}nav b{font-size:1.2rem}nav button{font-size:.95rem;padding:11px 12px}
+ #menu{display:inline-block!important}main{width:100%}section{padding:18px 14px 48px}
+ header{flex-wrap:wrap}.scroll{-webkit-overflow-scrolling:touch}}
+</style></head><body>
+<div class="app"><nav id="nav" aria-label="Main"></nav><main><header><button id="menu" class="btn alt" aria-label="Menu">Menu</button><span id="stat"></span><span class="row"><select id="lang" aria-label="Language" style="width:auto"><option value="en">English</option><option value="hi">हिन्दी</option><option value="kn">ಕನ್ನಡ</option></select></span></header><section id="v"></section></main></div>
+<script>
+const $=s=>document.querySelector(s);
+const TOP={dl:'Digital literacy',net:'Internet basics',prog:'Programming basics',cond:'Conditional statements',loop:'Loops',math:'Maths',py:'Python',java:'Java',ai:'Artificial Intelligence'};
+const SUBC={math:'#E8A200',py:'#1B8A4B',java:'#D7263D',ai:'#6A3FD0'};
+const ORDER=['dl','net','prog','cond','loop'];
+const QB=[
+['dl','Which is an input device?',['Monitor','Keyboard','Speaker','Printer'],1,'A keyboard sends data into the computer.'],
+['dl','What does a strong password mix?',['Only your name','Letters, numbers, symbols','Only digits','Your birthday'],1,'Variety and length make guessing hard.'],
+['net','What does a browser do?',['Stores power','Opens and shows web pages','Fixes hardware','Prints files'],1,'A browser requests and displays web pages.'],
+['net','Which is a safe sign of a secure site?',['Pop-up prizes','https:// and a padlock','Misspelled address','Asks for OTP by chat'],1,'HTTPS encrypts data between you and the site.'],
+['prog','A variable is…',['A named place that stores a value','A loop','A virus','A screen'],0,'Variables hold values such as age = 12.'],
+['prog','An algorithm is…',['A step-by-step method to solve a problem','A cable','A website','A game'],0,'Clear ordered steps solving a task.'],
+['cond','if x > 5 and x is 3, what runs?',['The if block','The else block','Both','Neither'],1,'3 > 5 is false, so else runs.'],
+['cond','Which keyword picks between two paths?',['loop','if/else','print','end'],1,'if/else chooses a path by a condition.'],
+['loop','for i in 1..3 prints how many times?',['1','2','3','0'],2,'i takes 1, 2 and 3: three repeats.'],
+['loop','A loop is used to…',['Repeat steps','Delete files','Connect Wi-Fi','Draw a border'],0,'Loops repeat instructions.']];
+const KB=[
+['dl','Digital literacy basics','Digital literacy is using devices and the web safely. Use strong passwords, never share OTPs, and verify sources.','password safe device digital otp'],
+['net','How the internet works','The internet links computers. Your browser asks a server for a page and the server sends it back. Slow links need smaller files.','internet browser server network wifi bandwidth'],
+['prog','Variables and algorithms','A variable stores a value. An algorithm is ordered steps. Example: total = price * 3.','variable algorithm program code steps'],
+['cond','Conditional statements','if checks a condition. Example: if marks >= 40: pass else: retry. Only one branch runs.','if else condition conditional decision'],
+['loop','Loops','A loop repeats steps. Example: for i in 1..3: print(i) prints 1, 2, 3.','loop for while repeat iteration']];
+const T={en:{Dashboard:'Dashboard',Diagnostic:'Diagnostic Test',Subjects:'Subjects',Plan:'My Learning Plan',Tutor:'AI Tutor',Practice:'Practice',KB:'Knowledge Base',Offline:'Downloads & Offline',Ach:'Achievements',Career:'Career Guide',Teacher:'Teacher Dashboard'},
+hi:{Dashboard:'डैशबोर्ड',Diagnostic:'निदान परीक्षा',Subjects:'विषय',Plan:'मेरी सीखने की योजना',Tutor:'AI शिक्षक',Practice:'अभ्यास',KB:'ज्ञान भंडार',Offline:'डाउनलोड / ऑफ़लाइन',Ach:'उपलब्धियाँ',Career:'करियर मार्गदर्शिका',Teacher:'शिक्षक डैशबोर्ड'},
+kn:{Dashboard:'ಡ್ಯಾಶ್‌ಬೋರ್ಡ್',Diagnostic:'ಪರೀಕ್ಷೆ',Plan:'ನನ್ನ ಕಲಿಕಾ ಯೋಜನೆ',Tutor:'AI ಶಿಕ್ಷಕ',Practice:'ಅಭ್ಯಾಸ',KB:'ಜ್ಞಾನ ಭಂಡಾರ',Offline:'ಡೌನ್‌ಲೋಡ್ / ಆಫ್‌ಲೈನ್',Ach:'ಸಾಧನೆಗಳು',Career:'ವೃತ್ತಿ ಮಾರ್ಗದರ್ಶಿ',Subjects:'ವಿಷಯಗಳು',Teacher:'ಶಿಕ್ಷಕರ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್'}};
+let S={user:null,lang:'en',net:'medium',ans:{},results:[],done:{},dl:{},pend:0,streak:0,wrong:{},chat:[]};
+try{Object.assign(S,JSON.parse(localStorage.getItem('lb')||'{}'))}catch(e){}
+S.logins=S.logins||[];S.doubts=S.doubts||[];S.hist=S.hist||[];S.weakLog=S.weakLog||[];
+const save=()=>{try{localStorage.setItem('lb',JSON.stringify(S))}catch(e){}};
+let view='Dashboard',dq=0,dstate='intro',pq=0,pick=null,img=null,online=navigator.onLine;
+const R=()=>S.results[S.results.length-1];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=t=>{try{const d=new Date(t);return isNaN(d)?String(t):d.toLocaleString()}catch(e){return String(t)}};
+const allRes=()=>(S.hist||[]).concat(S.results||[]).map(r=>({...r,name:r.name||'Learner'}));
+
+function logWeak(k,q,pick,ans,src){S.weakLog=S.weakLog||[];S.weakLog.push({name:S.user?S.user.name:'Learner',k,q,pick,ans,src,t:new Date().toISOString()});if(S.weakLog.length>3000)S.weakLog=S.weakLog.slice(-3000);save()}
+function weakData(){const T={};const g=k=>T[k]||(T[k]={k,stu:new Set(),mist:0,sc:[],qs:{}});
+(S.weakLog||[]).forEach(w=>{const t=g(w.k);t.stu.add(w.name);t.mist++;const e=t.qs[w.q]||(t.qs[w.q]={q:w.q,ans:w.ans,who:{},n:0});e.n++;e.who[w.name]=w.pick});
+const last={};allRes().forEach(r=>{last[r.name]=r});
+Object.keys(last).forEach(n=>{const r=last[n];ORDER.forEach(k=>{const x=r.topics&&r.topics[k];if(!x)return;const t=g(k);t.sc.push(100*x[0]/x[1]);if(x[0]<x[1])t.stu.add(n)})});
+return Object.values(T).map(t=>({...t,avg:t.sc.length?Math.round(t.sc.reduce((a,b)=>a+b,0)/t.sc.length):null,qs:Object.values(t.qs).sort((a,b)=>b.n-a.n)})).filter(t=>t.stu.size||t.mist).sort((a,b)=>(b.stu.size-a.stu.size)||(b.mist-a.mist))}
+function weakCard(){const W=weakData();if(!W.length)return'<div class="card"><p class="note">No weak topics yet. After a student takes the diagnostic test or gets practice questions wrong, the related topics and questions appear here.</p></div>';
+return W.map(t=>`<details class="card"><summary><span class="row" style="justify-content:space-between"><b>${esc(TOP[t.k]||t.k)}</b><span class="row"><span class="pill ${t.avg!==null&&t.avg<60?'off':'warn'}">${t.stu.size} student${t.stu.size===1?'':'s'}</span><span class="note">${t.mist} wrong answer${t.mist===1?'':'s'}${t.avg!==null?' · avg '+t.avg+'%':''}</span></span></span></summary>
+<div style="margin-top:12px"><p class="note">Students needing help: <b>${[...t.stu].map(esc).join(', ')||'none'}</b></p>${t.avg!==null?`<div class="bar"><i style="width:${t.avg}%"></i></div>`:''}${t.qs.length?t.qs.map(e=>`<div class="card" style="margin:8px 0"><p style="margin:0 0 .3em"><b>${esc(e.q)}</b> <span class="tag">missed ${e.n}×</span></p><p class="note" style="margin:0">Correct answer: ${esc(e.ans)}</p><p class="note" style="margin:0">${Object.keys(e.who).map(n=>esc(n)+' chose “'+esc(e.who[n])+'”').join(' · ')}</p></div>`).join(''):'<p class="note">Weak in the diagnostic score; no individual questions logged yet.</p>'}<p class="note">Suggested action: revisit “${esc(TOP[t.k]||t.k)}” with these students.</p></div></details>`).join('')}
+function logLogin(type){S.logins=S.logins||[];S.logins.push({name:S.user?S.user.name:'Unknown',type,t:new Date().toISOString()});
+if(S.logins.length>2000)S.logins=S.logins.slice(-2000);
+try{if(type==='Sign out')sessionStorage.removeItem('lbs');else sessionStorage.setItem('lbs','1')}catch(e){}save()}
+function addDoubt(q,src){const name=S.user?S.user.name:'Learner';q=String(q).trim();if(!q)return false;
+if((S.doubts||[]).some(d=>d.name===name&&d.q===q&&d.status!=='Resolved'))return false;
+const h=typeof retrieve==='function'?retrieve(q):[];
+S.doubts.push({id:'d'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),name,q,topic:h[0]?TOP[h[0][0]]:'General',src,status:'Open',t:new Date().toISOString(),reply:'',rt:''});save();return true}
+function students(){const m={};const g=n=>m[n]||(m[n]={name:n,logins:0,last:null,score:null,open:0,doubts:0,weak:new Set()});
+(S.logins||[]).forEach(l=>{const s=g(l.name);if(l.type!=='Sign out'){s.logins++;s.last=l.t}});
+allRes().forEach(r=>{g(r.name).score=r.pct});
+(S.doubts||[]).forEach(d=>{const s=g(d.name);s.doubts++;if(d.status!=='Resolved')s.open++});
+(S.weakLog||[]).forEach(w=>g(w.name).weak.add(w.k));
+return Object.values(m)}
+function reportCSV(){const q=v=>{v=String(v==null?'':v);if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};
+const rows=[['LearnBridge report','Generated '+new Date().toLocaleString()],[],['LOGIN HISTORY'],['Student','Event','Date/time']];
+(S.logins||[]).slice().reverse().forEach(l=>rows.push([l.name,l.type,fmt(l.t)]));
+rows.push([],['DOUBTS'],['Student','Topic','Question','Status','Source','Asked','Teacher reply','Replied']);
+(S.doubts||[]).slice().reverse().forEach(d=>rows.push([d.name,d.topic,d.q,d.status,d.src==='auto'?'Tutor could not answer':'Sent by student',fmt(d.t),d.reply,d.rt?fmt(d.rt):'']));
+rows.push([],['WEAK TOPICS / MISSED QUESTIONS'],['Student','Topic','Question','Student answer','Correct answer','Where','When']);
+(S.weakLog||[]).slice().reverse().forEach(w=>rows.push([w.name,TOP[w.k]||w.k,w.q,w.pick,w.ans,w.src,fmt(w.t)]));
+rows.push([],['DIAGNOSTIC RESULTS'],['Student','Date','Level','Score %']);
+allRes().slice().reverse().forEach(r=>rows.push([r.name,r.iso?fmt(r.iso):r.date,r.level,r.pct]));
+return'\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n')}
+function doubtCard(){const mine=(S.doubts||[]).filter(d=>d.name===S.user.name).slice().reverse();
+return`<div class="card"><h3>Ask my teacher</h3><p class="note">Stuck? Send your doubt to your teacher. Questions the tutor cannot answer are sent automatically.</p><textarea id="dq" rows="2" aria-label="Your doubt for the teacher"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="sd">Send to teacher</button></div>${mine.length?'<h3 style="margin-top:16px">My doubts</h3>'+mine.map(d=>`<div class="card" style="margin:8px 0"><div class="row" style="justify-content:space-between"><span>${esc(d.q)}</span><span class="pill ${d.status==='Resolved'?'high':'weak'}">${d.status}</span></div>${d.reply?`<p><b>Teacher:</b> ${esc(d.reply)}</p>`:'<p class="note">Waiting for your teacher.</p>'}</div>`).join(''):''}</div>`}
+
+const level=p=>p<40?'Beginner':p<75?'Developing':'Proficient';
+function grade(){const t={};ORDER.forEach(k=>t[k]=[0,0]);QB.forEach((q,i)=>{t[q[0]][1]++;if(S.ans[i]===q[3])t[q[0]][0]++});
+const sc=Object.values(t).reduce((a,b)=>a+b[0],0),p=Math.round(100*sc/QB.length);
+S.results.push({name:S.user?S.user.name:'Learner',iso:new Date().toISOString(),date:new Date().toLocaleDateString(),pct:p,level:level(p),topics:t});QB.forEach((q,i)=>{if(S.ans[i]!==q[3])logWeak(q[0],q[1],S.ans[i]===undefined?'Not answered':q[2][S.ans[i]],q[2][q[3]],'Diagnostic')});S.ans={};save()}
+function plan(){const r=R();if(!r)return[];const m=ORDER.map(k=>{const [a,b]=r.topics[k],s=a/b,w=S.wrong[k]||0;return{k,s,gap:s<1,diff:w>=2?'Easier (extra explanations)':s>=1?'Harder':'Core',min:(s<1?20:10)*(S.user&&S.user.time<20?1:1)}});
+return m.sort((a,b)=>(b.gap-a.gap)||ORDER.indexOf(a.k)-ORDER.indexOf(b.k))}
+const weak=()=>{const p=plan().find(m=>!S.done[m.k]);return p}
+function retrieve(q){const w=q.toLowerCase().split(/\W+/);return KB.map(e=>({e,n:w.filter(x=>x.length>2&&(e[3]+' '+e[1].toLowerCase()).includes(x)).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n).slice(0,2).map(x=>x.e)}
+const VAR={weak:['Lightweight','Text-only notes, no images, no video (about 2 KB)'],medium:['Standard','Text plus one compressed diagram; video loads on request'],high:['Rich media','Text, full diagram and a sample video slot (metadata only: no video file is bundled)']};
+function nav(){$('#nav').innerHTML='<b>LearnBridge</b>'+Object.keys(T.en).map(k=>`<button class="${k===view?'on':''}" data-v="${k}">${T[S.lang][k]}</button>`).join('');
+$('#stat').innerHTML=`<span class="pill ${online?S.net:'off'}">${online?S.net+' bandwidth':'Offline'}</span> ${S.pend?`<span class="pill">${S.pend} pending sync</span>`:''} ${S.user?`<button class="btn alt noprint" id="out" style="padding:2px 12px;font-size:.85rem">Sign out (${esc(S.user.name)})</button>`:''}`;$('#lang').value=S.lang}
+function go(v){view=v;$('#nav').classList.remove('open');render()}
+function render(){nav();const f={Dashboard,Diagnostic,Plan,Tutor,Practice,KB:KBv,Offline,Ach,Career,Subjects,Teacher}[view];$('#v').innerHTML=S.user?f():onboard();bind()}
+function onboard(){return`<h1>Learn anywhere. Learn your way.</h1><div class="card"><p>Tell us a little so LearnBridge can shape your plan, or jump in as a demo learner.</p>
+<label for="n">Name</label><input id="n"><label for="g">Grade</label><select id="g"><option>Grade 9–10</option><option>Grade 10–12</option><option>Adult learner</option></select>
+<label for="t">Study minutes per day</label><input id="t" type="number" value="30"><label for="go">Goal</label><input id="go" value="Learn programming basics">
+<div class="row" style="margin-top:14px"><button class="btn" id="start">Start</button><button class="btn alt" id="demo">Enter as demo learner</button></div></div>
+<p class="note">Demo mode: all data stays in this browser. No cloud database or live AI provider is connected.</p>`}
+function Dashboard(){const r=R(),ns=nextStep();
+return`<div class="hero"><h1>Hello, ${S.user.name}</h1>${r?`<p>Level: <b>${r.level}</b> (${r.pct}%). Next: <b>${ns?ns.label:'all planned topics done'}</b>.</p><button class="btn" data-v="${ns?'Plan':'Ach'}">${ns?'Continue learning':'See achievements'}</button>`:`<p>Take the 10-question diagnostic so we can build your plan.</p><button class="btn" data-v="Diagnostic">Start diagnostic</button>`}</div>
+<div class="grid"><div class="card"><h3>Connection</h3><p>${online?S.net+' bandwidth: '+VAR[S.net][0]+' lessons':'Offline: saved lessons only'}</p><button class="btn alt" data-v="Offline">Manage</button></div>
+<div class="card"><h3>Streak</h3><p>${S.streak} correct answers in a row</p></div>
+<div class="card"><h3>Modules done</h3><p>${Object.keys(S.done).length} of ${ORDER.length}</p><div class="bar"><i style="width:${Object.keys(S.done).length*20}%"></i></div></div></div>`}
+function Diagnostic(){if(dstate==='intro')return`<h1>Diagnostic test</h1><div class="card"><p>${QB.length} multiple-choice questions, about 5 minutes. Your score is computed from your answers.</p><button class="btn" id="begin">Begin</button></div>${S.results.length?'<h2>Previous results</h2>'+S.results.map(r=>`<div class="card">${r.date}: ${r.level}, ${r.pct}%</div>`).join(''):''}`;
+if(dstate==='res'){const r=R(),s=ORDER.map(k=>[k,r.topics[k][0]/r.topics[k][1]]);const st=s.filter(x=>x[1]===1).map(x=>TOP[x[0]]),gp=s.filter(x=>x[1]<1).map(x=>TOP[x[0]]);
+return`<h1>Result: ${r.level} (${r.pct}%)</h1><div class="card"><p><b>Strengths:</b> ${st.join(', ')||'none yet'}</p><p><b>Improve:</b> ${gp.join(', ')||'none'}</p><p class="note">Level rule: under 40% Beginner, under 75% Developing, else Proficient (prototype thresholds).</p>${s.map(x=>`<div class="note">${TOP[x[0]]}</div><div class="bar"><i style="width:${x[1]*100}%"></i></div>`).join('')}<p><button class="btn" data-v="Plan">View my study plan</button></p></div>`}
+const q=QB[dq];return`<h2>Question ${dq+1} of ${QB.length}</h2><div class="bar"><i style="width:${(dq+1)/QB.length*100}%"></i></div><div class="card"><p>${q[1]}</p>${q[2].map((o,i)=>`<button class="opt ${S.ans[dq]===i?'sel':''}" data-a="${i}">${o}</button>`).join('')}<div class="row"><button class="btn alt" id="prev" ${dq?'':'disabled'}>Previous</button>${dq<QB.length-1?'<button class="btn" id="next">Next</button>':'<button class="btn" id="sub">Submit</button>'}</div></div>`}
+function subOrder(){const g=((S.user&&S.user.goal)||'').toLowerCase();const code=/program|code|coding|software|develop/.test(g);
+const hit=k=>(k==='math'&&/math|number|algebra|statistic/.test(g))||(k==='py'&&(code||/python/.test(g)))||(k==='java'&&(code||/java/.test(g)))||(k==='ai'&&/\bai\b|machine|intelligen|data/.test(g));
+return['math','py','java','ai'].map((k,i)=>({k,i,h:hit(k)?1:0})).sort((x,y)=>(y.h-x.h)||x.i-y.i).map(x=>x.k)}
+function nextStep(){S.read=S.read||{};S.pb=S.pb||{};const p=plan();
+const g=p.find(m=>m.gap&&!S.done[m.k]);if(g)return{key:'f|'+g.k,label:'Foundations: '+TOP[g.k]+' (gap found in your diagnostic)',attr:'data-l="'+g.k+'"',btn:'Read lesson'};
+for(const k of subOrder()){const i=SUB[k].l.findIndex((x,j)=>!S.read[k+'|'+j]);if(i>-1)return{key:k+'|'+i,label:SUB[k].n+': '+SUB[k].l[i][0],attr:'data-go="'+k+'|'+i+'"',btn:'Open lesson'}}
+const r=p.find(m=>!S.done[m.k]);if(r)return{key:'f|'+r.k,label:'Foundations: revise '+TOP[r.k],attr:'data-p="'+r.k+'"',btn:'Practice'};
+for(const k of subOrder()){if(S.pb[k]===undefined)return{key:'p|'+k,label:SUB[k].n+': take the practice quiz',attr:'data-p="'+k+'"',btn:'Practice'}}
+return null}
+function Plan(){S.read=S.read||{};S.pb=S.pb||{};const p=plan(),nx=nextStep(),rd=(k,i)=>!!S.read[k+'|'+i];
+let h=`<h1>My learning plan</h1><p class="note">Goal: ${S.user.goal}. ${S.user.time} min/day. Your plan is organised by subject and topic. Foundation gaps from the diagnostic come first, then each subject's topics in order. Subjects that match your goal are listed first.</p>`;
+h+=nx?`<div class="hero"><p style="margin:0">Next up</p><h2 style="margin:.2em 0 .6em">${nx.label}</h2><button class="btn" ${nx.attr}>${nx.btn}</button></div>`:`<div class="card"><b>All planned topics are done.</b><p class="note" style="margin:.3em 0 0">Check Achievements, or retake the diagnostic to refresh your plan.</p></div>`;
+const fd=ORDER.filter(k=>S.done[k]).length;
+h+=`<div class="card sub"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Foundations</h2><span class="tag">${fd} of ${ORDER.length} done</span></div><p class="note">Computer and coding basics, ordered by your diagnostic result.</p><div class="bar"><i style="width:${fd/ORDER.length*100}%"></i></div>`;
+if(!p.length)h+=`<p>Take the diagnostic to find which foundation topics need work first.</p><button class="btn" data-v="Diagnostic">Take diagnostic</button>`;
+else h+=p.map(m=>`<div style="border-top:1px solid var(--bd);margin-top:12px;padding-top:10px"><div class="row"><b>${TOP[m.k]}</b><span class="tag">${m.gap?'Gap found':'Revision'}</span><span class="tag">${m.diff}</span><span class="tag">~${m.min} min</span><span class="tag">${S.done[m.k]?'Completed':'To do'}</span>${nx&&nx.key==='f|'+m.k?'<span class="tag">Next action</span>':''}</div><p class="note" style="margin:.3em 0 .5em">${m.gap?`Diagnostic: ${Math.round(m.s*100)}% correct on this topic.`:'Answered correctly in the diagnostic; a short revision is enough.'}</p><button class="btn alt" data-l="${m.k}">Read lesson</button> <button class="btn alt" data-p="${m.k}">Practice</button></div>`).join('');
+h+='</div>';
+subOrder().forEach(k=>{const s=SUB[k],n=s.l.length,r=s.l.filter((x,i)=>rd(k,i)).length,pb=S.pb[k],tot=pool(k).length;
+h+=`<div class="card sub" style="--c:${SUBC[k]}"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${s.n}</h2><span class="tag">${r} of ${n} topics read</span></div><p class="note">${s.d}</p><div class="bar"><i style="width:${r/n*100}%"></i></div>`;
+h+=s.l.map((x,i)=>`<div class="row" style="justify-content:space-between;border-top:1px solid var(--bd);margin-top:10px;padding-top:10px"><span><b>${i+1}. ${x[0]}</b> <span class="tag">${rd(k,i)?'Read':'To do'}</span>${nx&&nx.key===k+'|'+i?' <span class="tag">Next action</span>':''}</span><button class="btn alt" data-go="${k}|${i}">${rd(k,i)?'Review':'Open lesson'}</button></div>`).join('');
+h+=`<div class="row" style="justify-content:space-between;border-top:1px solid var(--bd);margin-top:10px;padding-top:10px"><span><b>Practice quiz</b> <span class="tag">${pb===undefined?'Not attempted':'Best score '+pb+' of '+tot}</span>${pb!==undefined&&pb<tot/2?' <span class="tag">Revise lessons first</span>':''}${nx&&nx.key==='p|'+k?' <span class="tag">Next action</span>':''}</span><button class="btn alt" data-p="${k}">Practice</button></div></div>`});
+return h}
+function Tutor(){return`<h1>AI tutor</h1><p class="note">Demo mode: answers come from the bundled sample knowledge base, not a live AI model. English or Kannada replies are not generated here.</p>
+<div class="card" id="chat" aria-live="polite">${S.chat.map(m=>`<div class="msg ${m.r}">${m.t}</div>`).join('')||'<p class="note">Ask about variables, loops, if/else or the internet.</p>'}</div>
+<div class="row">${['Explain Python lists','Solve 2x + 3 = 11','Quiz me on Java','What is machine learning?','Give me an example of a loop'].map(s=>`<button class="btn alt" data-s="${s}">${s}</button>`).join('')}</div>
+<div class="card"><textarea id="q" rows="2" aria-label="Your question"></textarea>${img?`<p><img src="${img}" alt="Upload preview" style="max-height:120px"></p><p class="note">Preview only. No vision model is configured, so please type the question from the image.</p>`:''}
+<div class="row"><button class="btn" id="send">Send</button><button class="btn alt" id="mic">Speak</button><label class="btn alt" style="margin:0">Image<input type="file" id="file" accept="image/*" hidden></label></div><p class="note" id="ms"></p></div>${doubtCard()}`}
+function reply(q){const h=retrieve(q);if(/practice/i.test(q)){const w=weak();return`Try this: ${QB[ORDER.indexOf(w?w.k:'dl')*2+0][1]} (open Practice for the answer options).`}
+if(!h.length)return'I could not find this in the sample knowledge base. Try keywords like loop, variable or internet.';
+const lv=R()?R().level:'Beginner';return`(${lv} level) ${h[0][2]}<br><span class="note">Sources (sample content): ${h.map(x=>x[1]).join(', ')}. Next: practice “${TOP[h[0][0]]}”.</span>`}
+function KBv(){return`<h1>Knowledge base</h1><p class="note">Sample educational content bundled for this demo. Not externally verified.</p><input id="ks" placeholder="Search topics" aria-label="Search"><div id="kl"></div>`}
+function kl(){const s=($('#ks').value||'').toLowerCase();$('#kl').innerHTML=KB.filter(e=>(e[1]+e[2]+e[3]).toLowerCase().includes(s)).map(e=>`<details class="card"><summary><b>${e[1]}</b> <span class="tag">${TOP[e[0]]}</span></summary><p>${e[2]}</p><p class="note">Keywords: ${e[3]}. Source: LearnBridge sample content. Language: English.</p></details>`).join('')}
+const kb=n=>n<1024?n+' B':(n/1024).toFixed(1)+' KB';
+const sz=h=>new Blob([h]).size;
+function dlGroups(){const g=[{n:'Foundations',c:'var(--g)',items:ORDER.map((k,i)=>({id:k,t:TOP[k],b:sz(KB[i][1]+KB[i][2]),open:'data-l="'+k+'"'}))}];
+Object.keys(SUB).forEach(k=>g.push({n:SUB[k].n,c:SUBC[k],items:SUB[k].l.map((x,i)=>({id:k+'|'+i,t:x[0],b:sz(x[0]+x[1]),open:'data-go="'+k+'|'+i+'"'}))}));return g}
+function Offline(){S.dl=S.dl||{};const v=VAR[S.net],cn=navigator.connection,G=dlGroups();let used=0,n=0,all=0;
+G.forEach(g=>g.items.forEach(it=>{all++;if(S.dl[it.id]){n++;used+=it.b}}));
+return`<h1>Downloads &amp; offline</h1><div class="card"><h3>Connection</h3><p>${online?'You are online.':'<b>You are offline.</b> Only saved lessons open.'} Mode: <b>${S.net}</b> ${cn?`<span class="note">(browser estimate: ${cn.effectiveType}, ~${cn.downlink} Mbps, approximate)</span>`:'<span class="note">Connection estimate unavailable; pick a demo profile.</span>'}</p>
+<div class="row">${['weak','medium','high'].map(x=>`<button class="btn ${S.net===x?'':'alt'}" data-n="${x}">${x}</button>`).join('')}<button class="btn alt" id="chk">Check connection</button></div>
+<h3>Delivered version: ${v[0]}</h3><p>${v[1]}</p><details><summary>Why am I seeing this version?</summary><p>Prototype thresholds: weak favors text, medium adds compressed images, high enables rich media. Progress is kept when the version changes.</p></details></div>
+<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Saved on this device</h3><span class="tag">${n} of ${all} lessons</span></div><div class="bar"><i style="width:${all?n/all*100:0}%"></i></div>
+<p class="note">Lesson text saved: ${kb(used)}. Sizes count lesson text only; images and video are not stored in this demo.</p>
+<div class="row"><button class="btn" id="dall" ${online&&n<all?'':'disabled'}>Download everything</button><button class="btn alt" id="xall" ${n?'':'disabled'}>Remove all</button></div></div>`
++G.map((g,gi)=>{const d=g.items.filter(it=>S.dl[it.id]).length;
+return`<div class="card sub" style="--c:${g.c}"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${g.n}</h2><span class="row"><span class="tag">${d} of ${g.items.length} saved</span><button class="btn alt" data-dg="${gi}" ${online&&d<g.items.length?'':'disabled'}>Download all</button></span></div>`
++g.items.map(it=>`<div class="row" style="justify-content:space-between;border-top:1px solid var(--bd);margin-top:10px;padding-top:10px"><span><b>${it.t}</b> <span class="note">${kb(it.b)}</span></span><span class="row">${S.dl[it.id]?`<span class="tag">Saved</span><button class="btn alt" ${it.open}>Open</button><button class="btn alt" data-x="${it.id}">Remove</button>`:`<button class="btn" data-d="${it.id}" ${online?'':'disabled'}>Download</button>`}</span></div>`).join('')+'</div>'}).join('')
++`<div class="card"><h3>Sync</h3><p>${S.pend} local change(s) pending.</p><button class="btn" id="sync" ${online&&S.pend?'':'disabled'}>Sync now</button><p class="note">While offline, lessons you read and practice answers are queued here and sync when you reconnect. The AI tutor needs a provider and is unavailable offline in this demo.</p></div>`}
+function Ach(){const d=Object.keys(S.done).length,b=[['First diagnostic',S.results.length>0],['Three-answer streak',S.streak>=3||d>0],['Halfway there',d>=3],['All modules',d===5]];
+return`<h1>Achievements</h1><div class="grid">${b.map(x=>`<div class="card"><b>${x[0]}</b><p>${x[1]?'Earned':'In progress'}</p></div>`).join('')}</div>${d===5?`<div class="card"><h2>Certificate of completion</h2><p>${S.user.name} completed all 5 LearnBridge foundation modules.</p><p class="note">Preview only; not an accredited certificate.</p><button class="btn noprint" onclick="print()">Print</button></div>`:'<p class="note">Complete all five modules to unlock a certificate preview.</p>'}`}
+const CAR=[
+['dig','Digital skills assistant','Help people and offices use computers, email and online services.',['Typing','Internet safety','Basic computer use'],['dl','net'],0,'#1B8A4B'],
+['data','Data entry operator','Enter and check records accurately in spreadsheets and databases.',['Accuracy','Typing','Spreadsheets'],['dl','math'],0,'#E8A200'],
+['web','Junior web developer','Build and fix web pages and simple apps.',['Programming','Problem solving','Python'],['prog','cond','loop','py','java'],1,'#0B3D91'],
+['qa','Software tester','Find bugs by checking programs against clear conditions.',['Logic','Attention to detail','Python'],['cond','loop','py'],1,'#D7263D'],
+['ana','Data analyst (trainee)','Use numbers to find patterns and answer questions.',['Maths','Statistics','Python'],['math','py','ai'],1,'#6A3FD0'],
+['ml','AI / ML trainee','Help prepare data and check machine learning models.',['Python','Data handling','Responsible AI'],['py','math','ai'],1,'#6A3FD0']];
+function Career(){S.read=S.read||{};const r=R(),adv=r&&r.pct>=75,g=((S.user&&S.user.goal)||'').toLowerCase();
+const code=/program|code|coding|software|develop|web/.test(g),dat=/\bai\b|machine|intelligen|data|math|statistic/.test(g);
+const prog=k=>SUB[k]?SUB[k].l.filter((x,i)=>S.read[k+'|'+i]).length/SUB[k].l.length:(S.done[k]?1:0);
+const nm=k=>SUB[k]?SUB[k].n:TOP[k];
+const list=CAR.map((c,i)=>{const sc=(c[5]===(adv?1:0)?2:0)+((c[0]==='web'||c[0]==='qa')?(code?3:0):(c[0]==='ana'||c[0]==='ml')?(dat?3:0):0);const p=c[4].reduce((a,k)=>a+prog(k),0)/c[4].length;return{c,i,sc,p:Math.round(p*100)}}).sort((a,b)=>(b.sc-a.sc)||a.i-b.i);
+const card=(x,j)=>{const c=x.c,nx=c[4].find(k=>prog(k)<1);let act='';
+if(nx){if(SUB[nx]){const i=SUB[nx].l.findIndex((y,n)=>!S.read[nx+'|'+n]);act=`<button class="btn alt" data-go="${nx}|${i}">Open lesson</button>`}else act=`<button class="btn alt" data-l="${nx}">Read lesson</button>`}
+return`<div class="card sub" style="--c:${c[6]}"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${c[1]}</h2>${j<2?'<span class="tag">Recommended for you</span>':''}</div><p>${c[2]}</p><div class="note">Readiness: ${x.p}%</div><div class="bar"><i style="width:${x.p}%"></i></div><p class="note" style="margin:.6em 0 .3em">Skills to build:</p><div class="row">${c[3].map(s=>`<span class="tag">${s}</span>`).join('')}</div><div class="row" style="justify-content:space-between;border-top:1px solid var(--bd);margin-top:12px;padding-top:10px">${nx?`<span><span class="note">Your next step:</span> <b>${nm(nx)}</b></span>${act}`:'<span class="note">You have covered the basics for this path. Keep practising.</span>'}</div></div>`};
+return`<h1>Career guide</h1><p class="note">Paths matched to your level (${r?r.level:'take the diagnostic'}) and goal: ${esc(S.user.goal)}.</p>`+list.map(card).join('')+`<div class="card"><h3>How to get there</h3><ol><li>Take the diagnostic test to find your level.</li><li>Finish the foundation modules and the subject lessons shown on each path.</li><li>Build a small project, such as a marks calculator in Python.</li></ol><p class="note">Illustrative suggestions, not labor-market data.</p></div>`}
+const SUB={
+math:{n:'Maths',d:'Numbers, algebra and shapes',l:[
+['Fractions and percentages',`<p>A fraction shows parts of a whole: 3/4 means 3 of 4 equal parts. A percentage is a fraction out of 100, so 3/4 = 75/100 = 75%.</p><p><b>Steps to find a percentage of a number:</b> divide by 100, then multiply. 20% of 250 = 250 ÷ 100 × 20 = 50.</p><p><b>Try:</b> What is 15% of 80? (Answer: 12)</p>`,'maths math fraction percentage percent ratio'],
+['Solving linear equations',`<p>An equation says two sides are equal. Keep it balanced: whatever you do to one side, do to the other.</p><p><b>Example:</b> 2x + 3 = 11. Subtract 3: 2x = 8. Divide by 2: x = 4. Check: 2×4 + 3 = 11.</p><p><b>Try:</b> Solve 3x - 5 = 10. (Answer: x = 5)</p>`,'maths math algebra equation solve variable x'],
+['Area and perimeter',`<p>Perimeter is the distance around a shape. Area is the space inside.</p><p><b>Rectangle:</b> perimeter = 2(l + w), area = l × w. A 6 m by 4 m field has perimeter 20 m and area 24 m².</p><p><b>Circle:</b> area = πr², circumference = 2πr.</p>`,'maths math geometry area perimeter rectangle circle shape']]},
+py:{n:'Python',d:'A beginner-friendly programming language',l:[
+['Variables, input and print',`<p>Python stores values in variables and shows output with print(). Types include int, float and str.</p><pre>name = input("Your name: ")\nage = 12\nprint("Hello", name, age + 1)</pre><p>input() always returns text; use int(input()) for numbers.</p>`,'python variable input print string integer type'],
+['Lists and loops in Python',`<p>A list holds many values. A for loop visits each one.</p><pre>marks = [40, 72, 65]\ntotal = 0\nfor m in marks:\n    total += m\nprint(total / len(marks))</pre><p>Indentation (4 spaces) shows what is inside the loop. This prints the average, 59.0.</p>`,'python list loop for range average len'],
+['Functions in Python',`<p>A function is a reusable block of code. Define it with def and send a value back with return.</p><pre>def is_pass(mark):\n    if mark >= 40:\n        return True\n    return False\nprint(is_pass(55))</pre><p>Functions avoid repeating code and make programs easier to test.</p>`,'python function def return reuse parameter']]},
+java:{n:'Java',d:'Typed, object-oriented programming',l:[
+['Structure of a Java program',`<p>Every Java program lives in a class. Execution starts at main.</p><pre>public class Hello {\n  public static void main(String[] args) {\n    System.out.println("Hello, India");\n  }\n}</pre><p>Save as Hello.java, compile with javac Hello.java, run with java Hello. Each statement ends with a semicolon.</p>`,'java class main program compile javac println'],
+['Data types and conditions in Java',`<p>Java needs a declared type: int, double, boolean, String.</p><pre>int marks = 55;\nif (marks &gt;= 40) {\n  System.out.println("Pass");\n} else {\n  System.out.println("Retry");\n}</pre><p>Conditions go in parentheses and blocks use braces.</p>`,'java int double boolean string if else condition type'],
+['Loops and arrays in Java',`<p>An array stores a fixed number of values of one type.</p><pre>int[] a = {3, 5, 7};\nint sum = 0;\nfor (int i = 0; i &lt; a.length; i++) {\n  sum += a[i];\n}\nSystem.out.println(sum);</pre><p>Indexes start at 0. This prints 15.</p>`,'java array loop for length index sum']]},
+ai:{n:'Artificial Intelligence',d:'How machines learn from data',l:[
+['What is AI?',`<p>Artificial intelligence is software that performs tasks that normally need human thinking, such as recognising speech, translating text or recommending videos.</p><p>Most AI today is narrow: it does one kind of task well and does not understand the world like a person.</p><p><b>Think:</b> name two AI tools you used this week.</p>`,'ai artificial intelligence what is introduction'],
+['Machine learning basics',`<p>In machine learning, a program learns patterns from examples instead of fixed rules.</p><p><b>Example:</b> show a model thousands of labelled photos of cats and dogs (training data). It adjusts itself until it predicts the label of a new photo (prediction).</p><p>Steps: collect data, train, test on unseen data, improve. More and better data usually gives better results.</p>`,'ai machine learning model training data prediction label'],
+['Responsible AI',`<p>AI can make mistakes and can copy bias found in its data. Check important answers against trusted sources.</p><p><b>Good habits:</b> do not share personal data with tools you do not trust, say when you used AI to help, and keep a human in charge of decisions about people.</p>`,'ai bias ethics privacy responsible safety trust']]}};
+SUB.math.l.push(['Ratio and proportion',`<p>A ratio compares two quantities. 2:3 means for every 2 of one thing there are 3 of another. Proportion says two ratios are equal.</p><p><b>Example:</b> A recipe uses 2 cups of rice for 3 people. For 9 people: 2/3 = x/9, so x = 2×9÷3 = 6 cups.</p><p><b>Simplify a ratio</b> by dividing both parts by the same number: 12:18 = 2:3.</p><p><b>Try:</b> Share ₹500 in the ratio 2:3. (Answer: ₹200 and ₹300)</p>`,'maths math ratio proportion share unit rate'],['Mean, median and mode',`<p>These three numbers describe a set of data.</p><p><b>Mean</b> = sum ÷ count. <b>Median</b> = middle value after sorting. <b>Mode</b> = most frequent value.</p><p><b>Example:</b> marks 4, 7, 7, 9, 13. Mean = 40÷5 = 8. Median = 7. Mode = 7.</p><p>For an even count, the median is the average of the two middle values. Use the median when one very large value would distort the mean.</p>`,'maths math mean median mode average statistics data']);
+SUB.py.l.push(['Decisions with if, elif, else',`<p>Python chooses a path using conditions. Compare with ==, !=, &lt;, &gt;, &lt;=, &gt;= and join conditions with and, or, not.</p><pre>mark = 68\nif mark >= 75:\n    grade = "A"\nelif mark >= 40:\n    grade = "B"\nelse:\n    grade = "Retry"\nprint(grade)</pre><p>Only the first true branch runs. This prints B. A single = assigns; == compares.</p>`,'python if elif else condition compare grade decision'],['Strings and dictionaries',`<p>Strings are text. Useful tools: len(), upper(), split() and f-strings.</p><pre>name = "asha"\nprint(f"Hello {name.title()}")</pre><p>A dictionary stores key-value pairs for fast lookup.</p><pre>marks = {"maths": 80, "python": 90}\nmarks["ai"] = 70\nfor sub, m in marks.items():\n    print(sub, m)</pre><p>Keys must be unique. Use marks.get("java", 0) to avoid an error for a missing key.</p>`,'python string dictionary dict key value fstring split']);
+SUB.java.l.push(['Methods in Java',`<p>A method is a named block of code. It declares a return type and parameters.</p><pre>static int square(int n) {\n  return n * n;\n}\npublic static void main(String[] a) {\n  System.out.println(square(6));\n}</pre><p>This prints 36. Use void when a method returns nothing. Methods reduce repeated code.</p>`,'java method function return void parameter static'],['Classes and objects',`<p>A class is a blueprint and an object is one thing built from it. Fields hold data and methods hold behaviour.</p><pre>class Student {\n  String name;\n  int marks;\n  Student(String n, int m) { name = n; marks = m; }\n  boolean passed() { return marks >= 40; }\n}\nStudent s = new Student("Ravi", 55);\nSystem.out.println(s.passed());</pre><p>new creates the object and the constructor sets its starting values. This prints true.</p>`,'java class object constructor field new oop student']);
+SUB.ai.l.push(['Data and datasets',`<p>AI learns from data, so data quality matters. A dataset is a collection of examples, often a table with features (inputs) and a label (the answer).</p><p><b>Example:</b> features = hours studied, attendance; label = pass or fail.</p><p><b>Good data is</b> accurate, varied and large enough. Split it into training data to learn from and test data to check on examples the model has not seen. If the data leaves out some groups, the model may work poorly for them.</p>`,'ai data dataset feature label training test split quality'],['AI in everyday life and careers',`<p>AI is already around you: voice assistants, spelling correction, crop disease detection from photos, translation, and route suggestions in maps.</p><p><b>Skills that lead to AI careers:</b> maths and statistics, Python programming, working with data, and clear problem solving.</p><p><b>A learning path:</b> Python basics, then data handling, then a simple machine learning project, such as predicting marks from study hours.</p>`,'ai career everyday applications path skills python project']);
+Object.entries(SUB).forEach(([k,s])=>s.l.forEach(l=>KB.push([k,l[0],l[1],l[2]])));
+let sub=null;
+function Subjects(){S.read=S.read||{};const c=k=>SUB[k].l.filter((x,i)=>S.read[k+'|'+i]).length;
+if(!sub)return`<h1>Subjects</h1><p class="note">Sample lessons written for this prototype. Read each lesson, then ask the AI tutor about it.</p><div class="grid">${Object.keys(SUB).map(k=>`<div class="card sub" style="--c:${SUBC[k]}"><h3>${SUB[k].n}</h3><p>${SUB[k].d}</p><div class="bar"><i style="width:${c(k)/SUB[k].l.length*100}%"></i></div><p class="note">${c(k)} of ${SUB[k].l.length} lessons read</p><button class="btn" data-sub="${k}">Open</button></div>`).join('')}</div>`;
+return`<button class="btn alt" data-sub="">All subjects</button><h1>${SUB[sub].n}</h1>`+SUB[sub].l.map((x,i)=>`<div class="card sub" style="--c:${SUBC[sub]}" id="les-${sub}-${i}"><h2>${x[0]}</h2>${(online||(S.dl||{})[sub+'|'+i])?x[1]+`<button class="btn ${S.read[sub+'|'+i]?'alt':''}" data-rd="${sub}|${i}">${S.read[sub+'|'+i]?'Read':'Mark as read'}</button>`:`<p class="note">Not saved on this device. Connect to the internet, or download it earlier from Downloads &amp; offline.</p><button class="btn alt" data-v="Offline">Go to downloads</button>`}</div>`).join('')}
+const PQ={
+math:[['math','What is 20% of 250?',['25','50','75','500'],1,'250 ÷ 100 × 20 = 50.'],['math','Solve 2x + 3 = 11.',['x = 3','x = 4','x = 7','x = 14'],1,'Subtract 3 to get 2x = 8, then divide by 2: x = 4.'],['math','What is the area of a 6 m by 4 m rectangle?',['10 m²','20 m²','24 m²','48 m²'],2,'Area = length × width = 6 × 4 = 24 m².'],['math','What is the median of 4, 7, 7, 9, 13?',['7','8','9','13'],0,'The middle value of the sorted list is 7. The mean is 8.']],
+py:[['py','Which line prints Hello in Python?',['echo Hello','print("Hello")','System.out.println("Hello")','printf Hello'],1,'Python uses print().'],['py','What does input() return?',['An integer','Text (a string)','A list','Nothing'],1,'input() gives text. Use int(input()) to get a number.'],['py','marks = [40, 72, 65]. What is len(marks)?',['2','3','72','177'],1,'len counts the items in the list: 3.'],['py','Which keyword defines a function?',['func','def','function','define'],1,'Python functions start with def.']],
+java:[['java','Where does a Java program start running?',['The first line of the file','The main method','The class name','The last method'],1,'public static void main(String[] args) is the entry point.'],['java','Which type stores whole numbers?',['String','boolean','int','double'],2,'int holds whole numbers. double holds decimals.'],['java','int[] a = {3, 5, 7}; what is a[1]?',['3','5','7','1'],1,'Indexes start at 0, so a[1] is 5.'],['java','What does the new keyword do?',['Creates an object','Deletes a class','Imports a file','Starts a loop'],0,'new creates an object from a class.']],
+ai:[['ai','Machine learning learns from...',['Examples (data)','Only fixed rules','Electricity','Printed manuals'],0,'It finds patterns in training data.'],['ai','Why keep separate test data?',['To check on unseen examples','To make training faster','To remove bias','To store labels twice'],0,'Testing on unseen data shows how well the model works on new cases.'],['ai','If training data leaves out some groups, the model may...',['Work equally well','Work poorly for those groups','Never run','Become smaller'],1,'Missing groups lead to weaker or biased results.'],['ai','Best habit when AI gives an important answer?',['Trust it fully','Check a trusted source','Share your password','Ignore it'],1,'AI can be wrong, so verify important answers.']]};
+const pool=k=>PQ[k]||QB.filter(q=>q[0]===k);
+let pk='math',pi=0,psc=0;
+function Practice(){const k=pk,P=pool(k),hard=(S.wrong[k]||0)>=2;
+const tabs=['math','py','java','ai',...ORDER].map(x=>`<button class="btn ${x===k?'':'alt'}" data-pk="${x}">${TOP[x]}</button>`).join('');
+if(pi>=P.length)return`<h1>Practice: ${TOP[k]}</h1><div class="row">${tabs}</div><div class="card" style="margin-top:12px"><h2>You scored ${psc} of ${P.length}</h2><p>${psc===P.length?'Excellent. Try another subject or harder lessons.':psc>=P.length/2?'Good progress. Re-read the lesson for the ones you missed, then retry.':'Review the lesson in Subjects first, then retry. Short, repeated practice helps most.'}</p><button class="btn" data-rs="1">Try again</button></div>`;
+const q=P[pi];return`<h1>Practice: ${TOP[k]}</h1><div class="row">${tabs}</div><div class="card" style="margin-top:12px"><p class="note">Question ${pi+1} of ${P.length}</p><div class="bar"><i style="width:${(pi+(pick!==null?1:0))/P.length*100}%"></i></div><p><b>${q[1]}</b></p>${q[2].map((o,i)=>`<button class="opt ${pick===null?'':i===q[3]?'ok':i===pick?'no':''}" data-o="${i}">${o}</button>`).join('')}
+${pick!==null?`<p>${pick===q[3]?'Correct. ':'Not quite. '}${q[4]}</p>${hard?'<p class="note">Two or more misses in a row: review the lesson first, then retry.</p>':''}<button class="btn" data-nx="1">${pi<P.length-1?'Next question':'See score'}</button>`:''}
+<p class="note">Streak: ${S.streak}. Three correct in a row completes a foundation module. Two misses recommend easier revision.</p></div>`}
+let lastE=null,pendQ=null;
+const ALIAS={python:'py',py:'py',math:'math',maths:'math',mathematic:'math',java:'java',ai:'ai',artificial:'ai',machine:'ai'};
+const STOP=new Set('the an is are was what whats how why who when where of to in on for me my you it this that and or can does did do explain tell about give please simple word step teach show help understand mean meaning define lesson topic with use using from have has get make quiz practice question test ask example'.split(' '));
+const nw=w=>w.length>3&&w.endsWith('s')&&!w.endsWith('ss')?w.slice(0,-1):w;
+const tk=s=>(s.toLowerCase().match(/[a-z0-9]+/g)||[]).map(nw);
+const mt=(a,w)=>a.some(x=>x===w||(w.length>3&&x.length>3&&(x.startsWith(w)||w.startsWith(x))));
+function retrieve(q){const ws=tk(q).filter(w=>!STOP.has(w));const sk=ws.map(w=>ALIAS[w]).filter(Boolean);
+return KB.map(e=>{const t=tk(e[1]),k=tk(e[3]),c=tk(e[2].replace(/<[^>]+>/g,' '));let n=0;
+ws.forEach(w=>{if(mt(t,w))n+=3;if(mt(k,w))n+=2;if(mt(c,w))n+=1});if(sk.includes(e[0]))n+=2;return{e,n}}).filter(x=>x.n>=2).sort((a,b)=>b.n-a.n).slice(0,3).map(x=>x.e)}
+const firstP=e=>{const m=e[2].match(/<p>(.*?)<\/p>/);return m?m[1]:e[2].split('. ')[0]+'.'};
+function reply(q){const low=q.toLowerCase().trim(),lv=R()?R().level:'Beginner',nx=weak();
+if(pendQ){const m=low.match(/^\(?([a-d])\)?[.)]?$/);if(m){const q0=pendQ;pendQ=null;const i='abcd'.indexOf(m[1]),ok=i===q0[3];
+if(ok)S.streak++;else{S.streak=0;S.wrong[q0[0]]=(S.wrong[q0[0]]||0)+1;logWeak(q0[0],q0[1],q0[2][i],q0[2][q0[3]],'AI tutor quiz')}save();
+return(ok?'Correct! ':'Not quite. The answer is '+'ABCD'[q0[3]]+') '+q0[2][q0[3]]+'. ')+q0[4]+(ok?'':'<p>Let us go simpler: '+firstP(KB.find(e=>e[0]===q0[0])||KB[0])+'</p>')+'<br><span class=\'note\'>Say "quiz me" for another question.</span>'}}
+if(/^(hi|hello|hey|namaste|hola)\b/.test(low))return'Hello! I can help with Maths, Python, Java, AI and the computer basics. Try: "Explain Python loops", "Solve 2x + 3 = 11" or "Quiz me on AI".';
+if(/kannada|\u0c95\u0ca8\u0ccd\u0ca8\u0ca1/.test(low))return'Reliable Kannada answers are not available in this demo, so I will not pretend. I can explain in plain English; the menu labels do support Kannada.';
+const sp=low.replace(/\s/g,'');let m=sp.match(/(-?\d*)x([+-]\d+)?=(-?\d+)/);
+if(m){const a=m[1]===''?1:m[1]==='-'?-1:+m[1],b=+(m[2]||0),c=+m[3];if(a)return`<b>Solving the equation</b><br>1. Move ${b} across: ${a}x = ${c} - (${b}) = ${c-b}<br>2. Divide by ${a}: x = ${(c-b)/a}<br>3. Check by putting x back into the equation.<br><span class='note'>Source: LearnBridge sample lesson "Solving linear equations".</span>`}
+m=low.match(/(\d+(?:\.\d+)?)\s*%\s*of\s*(\d+(?:\.\d+)?)/);
+if(m)return`<b>${m[1]}% of ${m[2]}</b><br>${m[2]} \u00f7 100 \u00d7 ${m[1]} = <b>${+(m[1]*m[2]/100).toFixed(4)}</b>`;
+const ex=q.replace(/\u00d7/g,'*').match(/\d[\d\s.+\-*/()]*\d/);
+if(ex&&/[+\-*/]/.test(ex[0])){try{const v=Function('return '+ex[0])();if(isFinite(v))return`${ex[0].trim()} = <b>${+v.toFixed(6)}</b>`}catch(e){}}
+let h=retrieve(q);
+if(/quiz|practice|test me|question me|ask me/.test(low)){const sk=tk(q).map(w=>ALIAS[w]).filter(Boolean)[0];
+const k=sk||(h[0]&&h[0][0])||(lastE&&lastE[0])||(nx&&nx.k)||'math';const P=pool(k);S.qi=((S.qi||0)+1);const p=P[S.qi%P.length];pendQ=p;
+return`<b>Practice question: ${TOP[k]}</b><br>${p[1]}<br>${p[2].map((o,i)=>'ABCD'[i]+') '+o).join('<br>')}<br><span class='note'>Reply with A, B, C or D.</span>`}
+const fu=/^(more|again|why|another|continue|simpler|go on|what next|and)/.test(low)||low.split(/\s+/).length<3;
+if(!h.length&&lastE&&fu)h=[lastE];
+if(!h.length&&/diagram|image|picture|photo|screenshot/.test(low))return'No vision model is connected in this demo, so I cannot read images. Type the question from your image and I will answer it.';
+if(!h.length)return'I could not match that to a lesson. I can help with Maths (fractions, equations, area, ratio, statistics), Python, Java, AI, and basics (digital literacy, internet, variables, if/else, loops). Try "Explain Python functions".';
+const e=h[0];lastE=e;const slow=(S.wrong[e[0]]||0)>=2;
+const pre=slow?'Let us go slower. First idea: '+firstP(e)+'<br>Now the full lesson:':/step/.test(low)?'Step by step:':/example/.test(low)?'Here is an example:':/simple|easy/.test(low)||lv==='Beginner'?'In simple terms:':'Here is the explanation:';
+const rel=h.slice(1).map(x=>x[1]).join(', ');
+return`<b>${e[1]}</b> <span class='tag'>${TOP[e[0]]}</span><br>${pre}<br>${e[2]}<p><b>Check yourself:</b> explain this in your own words, or say "quiz me on ${TOP[e[0]]}".</p><span class='note'>Source: LearnBridge sample lesson "${e[1]}"${rel?'. Related: '+rel:''}. Next in your plan: ${nx?TOP[nx.k]:'take the diagnostic'}.</span>`}
+function Teacher(){const sample=[['Asha',72],['Ravi',35],['Meena',58],['Kiran',28]];
+const D=(S.doubts||[]).slice().reverse(),open=D.filter(d=>d.status!=='Resolved'),done=D.filter(d=>d.status==='Resolved');
+const st=students(),L=(S.logins||[]).slice().reverse(),res=allRes().slice().reverse();
+const dcard=d=>{const o=d.status!=='Resolved';return`<div class="card"><div class="row" style="justify-content:space-between"><b>${esc(d.name)}</b><span class="pill ${o?'weak':'high'}">${d.status}</span></div><p style="margin:.4em 0">${esc(d.q)}</p><p class="note">Topic: ${esc(d.topic)} · ${fmt(d.t)} · ${d.src==='auto'?'Tutor could not answer':'Sent by student'}</p>${d.reply?`<p><b>Your reply:</b> ${esc(d.reply)}${d.rt?` <span class="note">(${fmt(d.rt)})</span>`:''}</p>`:''}${o?`<div class="noprint"><textarea id="tr-${d.id}" rows="2" placeholder="Write a reply to ${esc(d.name)}" aria-label="Reply"></textarea><div class="row" style="margin-top:8px"><button class="btn" data-rep="${d.id}">Reply and resolve</button><button class="btn alt" data-res="${d.id}">Mark resolved</button></div></div>`:`<button class="btn alt noprint" data-reo="${d.id}">Reopen</button>`}</div>`};
+return`<h1>Teacher dashboard</h1>
+<div class="grid" style="margin-bottom:18px"><div class="card"><h3>Open doubts</h3><p><b style="font-size:1.6rem">${open.length}</b></p></div><div class="card"><h3>Students</h3><p><b style="font-size:1.6rem">${st.length}</b></p></div><div class="card"><h3>Sign-ins recorded</h3><p><b style="font-size:1.6rem">${L.filter(l=>l.type!=='Sign out').length}</b></p></div></div>
+<h2>Student doubts</h2>${open.length?open.map(dcard).join(''):'<div class="card"><p class="note">No open doubts. When a student uses “Ask my teacher” or asks the AI tutor something it cannot answer, it appears here.</p></div>'}
+${done.length?`<details class="card"><summary><b>Resolved doubts (${done.length})</b></summary><div style="margin-top:12px">${done.map(dcard).join('')}</div></details>`:''}
+<h2>Students</h2>${st.length?st.map(x=>`<div class="card"><div class="row" style="justify-content:space-between"><span><b>${esc(x.name)}</b> <span class="note">${x.logins} sign-in${x.logins===1?'':'s'}${x.last?' · last '+fmt(x.last):''}</span></span><span class="row">${x.open?`<span class="pill warn">${x.open} open doubt${x.open>1?'s':''}</span>`:''}${x.score!==null&&x.score<40?'<span class="pill off">Needs help</span>':''}<b>${x.score===null?'No test yet':x.score+'%'}</b></span></div>${x.score!==null?`<div class="bar"><i style="width:${x.score}%"></i></div>`:''}${x.weak.size?`<p class="note" style="margin:0">Weak topics: <b>${[...x.weak].map(k=>esc(TOP[k]||k)).join(', ')}</b></p>`:''}</div>`).join(''):'<p class="note">No student activity yet.</p>'}
+<h2>Weak topics to review</h2><p class="note">Topics where students got questions wrong in the diagnostic test, practice or tutor quizzes. Open a topic to see the exact questions and each student's wrong answer.</p>${weakCard()}
+<details class="card"><summary><b>Sample cohort (demo data)</b></summary><div style="margin-top:12px">${sample.map(x=>`<div class="row" style="justify-content:space-between"><span>${x[0]}</span>${x[1]<40?'<span class="pill off">Needs help</span>':''}<b>${x[1]}%</b></div><div class="bar"><i style="width:${x[1]}%"></i></div>`).join('')}</div></details>
+<h2>Login history</h2><div class="card"><p class="note">Saved on this device and kept after sign-out, so previous logins stay available.</p>${L.length?`<div class="scroll"><table><thead><tr><th>Student</th><th>Event</th><th>Date and time</th></tr></thead><tbody>${L.slice(0,100).map(l=>`<tr><td>${esc(l.name)}</td><td>${esc(l.type)}</td><td>${fmt(l.t)}</td></tr>`).join('')}</tbody></table></div>${L.length>100?`<p class="note">Showing latest 100 of ${L.length}. The report includes all.</p>`:''}`:'<p class="note">No logins recorded yet.</p>'}</div>
+<h2>Report</h2><div class="card"><p>Includes the full login history, all doubts with replies, weak topics with missed questions, and every diagnostic result (${res.length}).</p><div class="row noprint"><button class="btn" id="dlrep">Download report (CSV)</button><button class="btn alt" id="prrep">Print / save as PDF</button></div></div>
+<h2>Diagnostic results</h2><div class="card">${res.length?`<div class="scroll"><table><thead><tr><th>Student</th><th>Date</th><th>Level</th><th>Score</th></tr></thead><tbody>${res.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.iso?fmt(r.iso):r.date)}</td><td>${r.level}</td><td>${r.pct}%</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">No diagnostic tests taken yet.</p>'}</div>`}
+function lesson(k){const e=KB[ORDER.indexOf(k)];const v=VAR[S.net];
+if(!online&&!(S.dl||{})[k]){$('#v').innerHTML=`<h1>${e[1]}</h1><div class="card"><p>This lesson is not saved on this device. Connect to the internet, or download it earlier.</p><button class="btn" data-v="Offline">Go to downloads</button></div>`;bind();return}$('#v').innerHTML=`<h1>${e[1]}</h1><p class="note">${v[0]} version${online?'':' (saved copy)'}</p><div class="card"><p>${e[2]}</p>${S.net!=='weak'?'<svg viewBox="0 0 200 40" width="100%" role="img" aria-label="Diagram placeholder"><rect width="200" height="40" rx="8" fill="var(--gs)"/><text x="100" y="25" text-anchor="middle" fill="var(--g)" font-size="11">Sample diagram</text></svg>':''}${S.net==='high'?'<p class="note">Video slot: sample metadata only, no video file bundled.</p>':''}</div><button class="btn" data-p="${k}">Practice this topic</button>`;bind()}
+function bind(){document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>lesson(b.dataset.l));
+const on=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f};
+on('out',()=>{logLogin('Sign out');S.hist=(S.hist||[]).concat(S.results||[]);S.user=null;S.results=[];S.ans={};S.done={};S.streak=0;S.wrong={};S.chat=[];S.read={};S.pb={};dstate='intro';view='Dashboard';save();render()});
+on('sd',()=>{const v=($('#dq')||{}).value||'';if(!v.trim()){alert('Please type your doubt first.');return}addDoubt(v,'student');render()});
+on('dlrep',()=>{const b=new Blob([reportCSV()],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='learnbridge-report-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove()});
+on('prrep',()=>window.print());
+const dset=(id,f)=>{const d=S.doubts.find(x=>x.id===id);if(d){f(d);save();render()}};
+document.querySelectorAll('[data-rep]').forEach(b=>b.onclick=()=>{const t=document.getElementById('tr-'+b.dataset.rep),v=t?t.value.trim():'';dset(b.dataset.rep,d=>{if(v){d.reply=v;d.rt=new Date().toISOString()}d.status='Resolved'})});
+document.querySelectorAll('[data-res]').forEach(b=>b.onclick=()=>dset(b.dataset.res,d=>{d.status='Resolved'}));
+document.querySelectorAll('[data-reo]').forEach(b=>b.onclick=()=>dset(b.dataset.reo,d=>{d.status='Open'}));
+on('start',()=>{S.user={name:$('#n').value||'Learner',grade:$('#g').value,time:+$('#t').value||30,goal:$('#go').value};logLogin('Sign in');go('Diagnostic')});
+on('demo',()=>{S.user={name:'Demo learner',grade:'Grade 10–12',time:30,goal:'Learn programming basics'};logLogin('Sign in (demo)');go('Dashboard')});
+on('begin',()=>{dstate='q';dq=0;render()});on('prev',()=>{dq--;render()});on('next',()=>{dq++;render()});
+on('sub',()=>{grade();dstate='res';render()});
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{S.ans[dq]=+b.dataset.a;save();render()});
+on('retry',()=>{pick=null;render()});
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{S.net=b.dataset.n;save();render()});
+on('chk',()=>{const c=navigator.connection;if(c){S.net=/2g/.test(c.effectiveType)?'weak':c.effectiveType==='3g'?'medium':'high'}else alert('Connection estimate unavailable. Choose a demo profile.');save();render()});
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{S.dl=S.dl||{};S.dl[b.dataset.d]=1;save();render()});
+document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{delete S.dl[b.dataset.x];save();render()});
+document.querySelectorAll('[data-dg]').forEach(b=>b.onclick=()=>{S.dl=S.dl||{};dlGroups()[+b.dataset.dg].items.forEach(it=>S.dl[it.id]=1);save();render()});
+on('dall',()=>{S.dl=S.dl||{};dlGroups().forEach(g=>g.items.forEach(it=>S.dl[it.id]=1));save();render()});
+on('xall',()=>{S.dl={};save();render()});
+on('sync',()=>{S.pend=0;save();render()});
+const ks=$('#ks');if(ks){ks.oninput=kl;kl()}
+document.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{sub=b.dataset.sub||null;render()});
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const [k,i]=b.dataset.go.split('|');sub=k;go('Subjects');const e=document.getElementById('les-'+k+'-'+i);if(e)e.scrollIntoView()});
+document.querySelectorAll('[data-rd]').forEach(b=>b.onclick=()=>{S.read=S.read||{};S.read[b.dataset.rd]=1;if(!online)S.pend++;save();render()});
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{pk=b.dataset.p;pi=0;psc=0;pick=null;go('Practice')});
+document.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{pk=b.dataset.pk;pi=0;psc=0;pick=null;render()});
+document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{if(pick!==null)return;const q=pool(pk)[pi];pick=+b.dataset.o;
+if(pick===q[3]){psc++;S.streak++;S.wrong[pk]=0;if(S.streak>=3&&ORDER.includes(pk))S.done[pk]=1}else{S.streak=0;S.wrong[pk]=(S.wrong[pk]||0)+1;logWeak(pk,q[1],q[2][pick],q[2][q[3]],'Practice')}
+{const P=pool(pk);if(pi===P.length-1){S.pb=S.pb||{};S.pb[pk]=Math.max(S.pb[pk]||0,psc)}}
+if(!online)S.pend++;save();render()});
+const nx=document.querySelector('[data-nx]');if(nx)nx.onclick=()=>{pi++;pick=null;render()};
+const rs=document.querySelector('[data-rs]');if(rs)rs.onclick=()=>{pi=0;psc=0;pick=null;render()};
+const ask=t=>{if(!t.trim())return;let a=reply(t);if(/^(I could not match|No vision model|Reliable Kannada)/.test(a)&&addDoubt(t,'auto'))a+='<br><span class=\'note\'>I have also sent this question to your teacher.</span>';
+S.chat.push({r:'u',t:t.replace(/</g,'&lt;')},{r:'a',t:a});save();render()};
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>ask(b.dataset.s));on('send',()=>ask($('#q').value));
+const f=$('#file');if(f)f.onchange=()=>{const r=new FileReader();r.onload=()=>{img=r.result;render()};f.files[0]&&r.readAsDataURL(f.files[0])};
+on('mic',()=>{const ms=$('#ms'),btn=$('#mic');
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){ms.textContent='Speech input is not supported in this browser. Please open LearnBridge in Chrome or Edge, or type your question.';return}
+if(window.__rec){try{window.__rec.stop()}catch(e){}return}
+const r=new SR();window.__rec=r;r.lang={kn:'kn-IN',hi:'hi-IN'}[S.lang]||'en-IN';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
+let got=false;const q=$('#q');
+const done=()=>{window.__rec=null;const b=$('#mic');if(b)b.textContent='Speak'};
+r.onstart=()=>{btn.textContent='Stop';ms.textContent='Listening… speak now.'};
+r.onresult=e=>{let t='';for(let k=0;k<e.results.length;k++)t+=e.results[k][0].transcript;got=true;if(q)q.value=t;if(ms)ms.textContent=e.results[e.results.length-1].isFinal?'Edit the text if needed, then press Send.':'Hearing you…'};
+r.onerror=e=>{const m={'not-allowed':'Microphone is blocked. Allow microphone access for this page (click the lock icon in the address bar). If this page is open inside another app or preview, open the file directly in Chrome or Edge.','service-not-allowed':'Microphone is blocked. Allow microphone access for this page, or open the file directly in Chrome or Edge.','no-speech':'I did not hear anything. Press Speak and try again.','audio-capture':'No microphone was found. Check that one is connected.','network':'Speech recognition needs an internet connection.','language-not-supported':'This language is not supported for speech input. Switch to English or type.'};const x=$('#ms');if(x)x.textContent=m[e.error]||('Speech failed: '+e.error);got=true;done()};
+r.onend=()=>{const x=$('#ms');if(!got&&x&&/Listening/.test(x.textContent))x.textContent='I did not hear anything. Press Speak and try again.';done()};
+try{r.start()}catch(err){ms.textContent='Could not start the microphone: '+err.message;done()}})}
+$('#nav').onclick=e=>{if(e.target.dataset.v)go(e.target.dataset.v)};$('#menu').onclick=()=>$('#nav').classList.toggle('open');
+$('#lang').onchange=e=>{S.lang=e.target.value;save();render()};
+addEventListener('online',()=>{online=true;render()});addEventListener('offline',()=>{online=false;render()});
+/* ===== Language layer: English / हिन्दी / ಕನ್ನಡ ===== */
+const LN={hi:1,kn:2},D=new Map();
+`Learn anywhere. Learn your way.|कहीं भी सीखें। अपने तरीके से सीखें।|ಎಲ್ಲಿಯಾದರೂ ಕಲಿಯಿರಿ. ನಿಮ್ಮ ಶೈಲಿಯಲ್ಲಿ ಕಲಿಯಿರಿ.
+Tell us a little so LearnBridge can shape your plan, or jump in as a demo learner.|थोड़ा बताइए ताकि LearnBridge आपकी योजना बना सके, या डेमो शिक्षार्थी के रूप में शुरू करें।|ಸ್ವಲ್ಪ ತಿಳಿಸಿ, LearnBridge ನಿಮ್ಮ ಯೋಜನೆ ರೂಪಿಸುತ್ತದೆ, ಅಥವಾ ಡೆಮೊ ಕಲಿಕೆದಾರರಾಗಿ ಪ್ರವೇಶಿಸಿ.
+Name|नाम|ಹೆಸರು
+Grade|कक्षा|ತರಗತಿ
+Grade 10–12|कक्षा 10–12|ತರಗತಿ 10–12
+Grade 9–10|कक्षा 9–10|ತರಗತಿ 9–10
+Adult learner|वयस्क शिक्षार्थी|ವಯಸ್ಕ ಕಲಿಕೆದಾರ
+Study minutes per day|प्रतिदिन पढ़ाई के मिनट|ದಿನಕ್ಕೆ ಅಧ್ಯಯನದ ನಿಮಿಷಗಳು
+Goal|लक्ष्य|ಗುರಿ
+Start|शुरू करें|ಪ್ರಾರಂಭಿಸಿ
+Enter as demo learner|डेमो शिक्षार्थी के रूप में प्रवेश करें|ಡೆಮೊ ಕಲಿಕೆದಾರರಾಗಿ ಪ್ರವೇಶಿಸಿ
+Demo mode: all data stays in this browser. No cloud database or live AI provider is connected.|डेमो मोड: सारा डेटा इसी ब्राउज़र में रहता है। कोई क्लाउड डेटाबेस या लाइव AI सेवा जुड़ी नहीं है।|ಡೆಮೊ ಮೋಡ್: ಎಲ್ಲಾ ಡೇಟಾ ಈ ಬ್ರೌಸರ್‌ನಲ್ಲೇ ಇರುತ್ತದೆ. ಯಾವುದೇ ಕ್ಲೌಡ್ ಡೇಟಾಬೇಸ್ ಅಥವಾ ಲೈವ್ AI ಸೇವೆ ಸಂಪರ್ಕಿಸಿಲ್ಲ.
+Offline|ऑफ़लाइन|ಆಫ್‌ಲೈನ್
+Level:|स्तर:|ಮಟ್ಟ:
+Beginner|शुरुआती|ಆರಂಭಿಕ
+Developing|विकसित हो रहा|ಬೆಳೆಯುತ್ತಿರುವ
+Proficient|कुशल|ಪ್ರವೀಣ
+all planned topics done|सभी नियोजित विषय पूरे|ಯೋಜಿತ ಎಲ್ಲಾ ವಿಷಯಗಳು ಪೂರ್ಣ
+Continue learning|सीखना जारी रखें|ಕಲಿಕೆ ಮುಂದುವರಿಸಿ
+See achievements|उपलब्धियाँ देखें|ಸಾಧನೆಗಳನ್ನು ನೋಡಿ
+Take the 10-question diagnostic so we can build your plan.|आपकी योजना बनाने के लिए 10 प्रश्नों की परीक्षा दें।|ನಿಮ್ಮ ಯೋಜನೆ ರೂಪಿಸಲು 10 ಪ್ರಶ್ನೆಗಳ ಪರೀಕ್ಷೆ ಬರೆಯಿರಿ.
+Start diagnostic|परीक्षा शुरू करें|ಪರೀಕ್ಷೆ ಪ್ರಾರಂಭಿಸಿ
+Connection|कनेक्शन|ಸಂಪರ್ಕ
+Manage|प्रबंधित करें|ನಿರ್ವಹಿಸಿ
+Streak|लगातार सही|ಸತತ ಸರಿ
+Modules done|पूरे मॉड्यूल|ಪೂರ್ಣಗೊಂಡ ಮಾಡ್ಯೂಲ್‌ಗಳು
+Offline: saved lessons only|ऑफ़लाइन: केवल सहेजे गए पाठ|ಆಫ್‌ಲೈನ್: ಉಳಿಸಿದ ಪಾಠಗಳು ಮಾತ್ರ
+Diagnostic test|निदान परीक्षा|ಪರೀಕ್ಷೆ
+10 multiple-choice questions, about 5 minutes. Your score is computed from your answers.|10 बहुविकल्पीय प्रश्न, लगभग 5 मिनट। आपका स्कोर आपके उत्तरों से निकाला जाता है।|10 ಬಹುಆಯ್ಕೆ ಪ್ರಶ್ನೆಗಳು, ಸುಮಾರು 5 ನಿಮಿಷ. ನಿಮ್ಮ ಉತ್ತರಗಳಿಂದ ಅಂಕ ಲೆಕ್ಕಿಸಲಾಗುತ್ತದೆ.
+Begin|आरंभ करें|ಆರಂಭಿಸಿ
+Previous results|पिछले परिणाम|ಹಿಂದಿನ ಫಲಿತಾಂಶಗಳು
+Previous|पिछला|ಹಿಂದೆ
+Next|अगला|ಮುಂದೆ
+Submit|जमा करें|ಸಲ್ಲಿಸಿ
+Strengths:|मजबूत पक्ष:|ಬಲಗಳು:
+Improve:|सुधारें:|ಸುಧಾರಿಸಿ:
+none yet|अभी कोई नहीं|ಇನ್ನೂ ಇಲ್ಲ
+none|कोई नहीं|ಯಾವುದೂ ಇಲ್ಲ
+View my study plan|मेरी अध्ययन योजना देखें|ನನ್ನ ಅಧ್ಯಯನ ಯೋಜನೆ ನೋಡಿ
+My learning plan|मेरी सीखने की योजना|ನನ್ನ ಕಲಿಕಾ ಯೋಜನೆ
+Next up|अगला कदम|ಮುಂದಿನದು
+All planned topics are done.|सभी नियोजित विषय पूरे हो गए।|ಯೋಜಿತ ಎಲ್ಲಾ ವಿಷಯಗಳು ಪೂರ್ಣಗೊಂಡಿವೆ.
+Check Achievements, or retake the diagnostic to refresh your plan.|उपलब्धियाँ देखें, या योजना नई करने के लिए परीक्षा दोबारा दें।|ಸಾಧನೆಗಳನ್ನು ನೋಡಿ, ಅಥವಾ ಯೋಜನೆ ನವೀಕರಿಸಲು ಪರೀಕ್ಷೆ ಮತ್ತೆ ಬರೆಯಿರಿ.
+Foundations|बुनियादी बातें|ಮೂಲಭೂತ ಅಂಶಗಳು
+Computer and coding basics, ordered by your diagnostic result.|कंप्यूटर और कोडिंग की बुनियाद, आपके परीक्षा परिणाम के क्रम में।|ಕಂಪ್ಯೂಟರ್ ಮತ್ತು ಕೋಡಿಂಗ್ ಮೂಲಗಳು, ನಿಮ್ಮ ಪರೀಕ್ಷಾ ಫಲಿತಾಂಶದ ಕ್ರಮದಲ್ಲಿ.
+Take the diagnostic to find which foundation topics need work first.|पहले किन विषयों पर मेहनत चाहिए, यह जानने के लिए परीक्षा दें।|ಮೊದಲು ಯಾವ ವಿಷಯಗಳಿಗೆ ಗಮನ ಬೇಕು ಎಂದು ತಿಳಿಯಲು ಪರೀಕ್ಷೆ ಬರೆಯಿರಿ.
+Take diagnostic|परीक्षा दें|ಪರೀಕ್ಷೆ ಬರೆಯಿರಿ
+Gap found|कमी मिली|ಕೊರತೆ ಕಂಡುಬಂದಿದೆ
+Revision|दोहराव|ಪುನರಾವರ್ತನೆ
+Completed|पूर्ण|ಪೂರ್ಣ
+To do|करना है|ಮಾಡಬೇಕು
+Next action|अगली कार्रवाई|ಮುಂದಿನ ಕ್ರಮ
+Easier (extra explanations)|आसान (अतिरिक्त व्याख्या)|ಸುಲಭ (ಹೆಚ್ಚುವರಿ ವಿವರಣೆ)
+Harder|कठिन|ಕಠಿಣ
+Core|मूल|ಮೂಲ
+Answered correctly in the diagnostic; a short revision is enough.|परीक्षा में सही उत्तर; थोड़ा दोहराव काफ़ी है।|ಪರೀಕ್ಷೆಯಲ್ಲಿ ಸರಿ ಉತ್ತರ; ಸ್ವಲ್ಪ ಪುನರಾವರ್ತನೆ ಸಾಕು.
+Read lesson|पाठ पढ़ें|ಪಾಠ ಓದಿ
+Open lesson|पाठ खोलें|ಪಾಠ ತೆರೆಯಿರಿ
+Review|दोहराएँ|ಪುನರ್ವಿಮರ್ಶೆ
+Read|पढ़ा|ಓದಿದೆ
+Practice|अभ्यास|ಅಭ್ಯಾಸ
+Practice quiz|अभ्यास प्रश्नोत्तरी|ಅಭ್ಯಾಸ ರಸಪ್ರಶ್ನೆ
+Not attempted|प्रयास नहीं किया|ಪ್ರಯತ್ನಿಸಿಲ್ಲ
+Revise lessons first|पहले पाठ दोहराएँ|ಮೊದಲು ಪಾಠಗಳನ್ನು ಪುನರಾವರ್ತಿಸಿ
+Mark as read|पढ़ा हुआ चिह्नित करें|ಓದಿದೆ ಎಂದು ಗುರುತಿಸಿ
+All subjects|सभी विषय|ಎಲ್ಲಾ ವಿಷಯಗಳು
+Sample lessons written for this prototype. Read each lesson, then ask the AI tutor about it.|इस प्रोटोटाइप के लिए नमूना पाठ। हर पाठ पढ़ें, फिर AI शिक्षक से पूछें।|ಈ ಪ್ರೋಟೋಟೈಪ್‌ಗಾಗಿ ಮಾದರಿ ಪಾಠಗಳು. ಪ್ರತಿ ಪಾಠ ಓದಿ, ನಂತರ AI ಶಿಕ್ಷಕರನ್ನು ಕೇಳಿ.
+Open|खोलें|ತೆರೆಯಿರಿ
+Digital literacy|डिजिटल साक्षरता|ಡಿಜಿಟಲ್ ಸಾಕ್ಷರತೆ
+Internet basics|इंटरनेट की बुनियाद|ಇಂಟರ್ನೆಟ್ ಮೂಲಗಳು
+Programming basics|प्रोग्रामिंग की बुनियाद|ಪ್ರೋಗ್ರಾಮಿಂಗ್ ಮೂಲಗಳು
+Conditional statements|शर्त वाले कथन|ಷರತ್ತು ಹೇಳಿಕೆಗಳು
+Loops|लूप|ಲೂಪ್‌ಗಳು
+Maths|गणित|ಗಣಿತ
+Artificial Intelligence|कृत्रिम बुद्धिमत्ता|ಕೃತಕ ಬುದ್ಧಿಮತ್ತೆ
+Numbers, algebra and shapes|संख्याएँ, बीजगणित और आकृतियाँ|ಸಂಖ್ಯೆಗಳು, ಬೀಜಗಣಿತ ಮತ್ತು ಆಕಾರಗಳು
+A beginner-friendly programming language|शुरुआती लोगों के लिए आसान प्रोग्रामिंग भाषा|ಆರಂಭಿಕರಿಗೆ ಸುಲಭವಾದ ಪ್ರೋಗ್ರಾಮಿಂಗ್ ಭಾಷೆ
+Typed, object-oriented programming|टाइप-आधारित, ऑब्जेक्ट-उन्मुख प्रोग्रामिंग|ಟೈಪ್ ಆಧಾರಿತ, ಆಬ್ಜೆಕ್ಟ್-ಆಧಾರಿತ ಪ್ರೋಗ್ರಾಮಿಂಗ್
+How machines learn from data|मशीनें डेटा से कैसे सीखती हैं|ಯಂತ್ರಗಳು ಡೇಟಾದಿಂದ ಹೇಗೆ ಕಲಿಯುತ್ತವೆ
+AI tutor|AI शिक्षक|AI ಶಿಕ್ಷಕ
+Demo mode: answers come from the bundled sample knowledge base, not a live AI model. English or Kannada replies are not generated here.|डेमो मोड: उत्तर नमूना ज्ञान भंडार से आते हैं, लाइव AI मॉडल से नहीं। उत्तर अंग्रेज़ी में ही रहते हैं।|ಡೆಮೊ ಮೋಡ್: ಉತ್ತರಗಳು ಮಾದರಿ ಜ್ಞಾನ ಭಂಡಾರದಿಂದ ಬರುತ್ತವೆ, ಲೈವ್ AI ಮಾದರಿಯಿಂದಲ್ಲ. ಉತ್ತರಗಳು ಇಂಗ್ಲಿಷ್‌ನಲ್ಲೇ ಇರುತ್ತವೆ.
+Ask about variables, loops, if/else or the internet.|वेरिएबल, लूप, if/else या इंटरनेट के बारे में पूछें।|ವೇರಿಯಬಲ್, ಲೂಪ್, if/else ಅಥವಾ ಇಂಟರ್ನೆಟ್ ಬಗ್ಗೆ ಕೇಳಿ.
+Explain Python lists|Python लिस्ट समझाइए|Python ಲಿಸ್ಟ್ ವಿವರಿಸಿ
+Solve 2x + 3 = 11|2x + 3 = 11 हल करें|2x + 3 = 11 ಬಿಡಿಸಿ
+Quiz me on Java|Java पर प्रश्न पूछें|Java ಬಗ್ಗೆ ಪ್ರಶ್ನೆ ಕೇಳಿ
+What is machine learning?|मशीन लर्निंग क्या है?|ಮೆಷಿನ್ ಲರ್ನಿಂಗ್ ಎಂದರೇನು?
+Give me an example of a loop|लूप का उदाहरण दीजिए|ಲೂಪ್‌ನ ಉದಾಹರಣೆ ನೀಡಿ
+Send|भेजें|ಕಳುಹಿಸಿ
+Speak|बोलें|ಮಾತನಾಡಿ
+Stop|रोकें|ನಿಲ್ಲಿಸಿ
+Image|चित्र|ಚಿತ್ರ
+Your question|आपका प्रश्न|ನಿಮ್ಮ ಪ್ರಶ್ನೆ
+Ask my teacher|अपने शिक्षक से पूछें|ನನ್ನ ಶಿಕ್ಷಕರನ್ನು ಕೇಳಿ
+Stuck? Send your doubt to your teacher. Questions the tutor cannot answer are sent automatically.|अटक गए? अपनी शंका शिक्षक को भेजें। जो प्रश्न AI शिक्षक न सुलझा सके, वे अपने-आप भेज दिए जाते हैं।|ಸಿಕ್ಕಿಹಾಕಿಕೊಂಡಿರಾ? ನಿಮ್ಮ ಸಂದೇಹವನ್ನು ಶಿಕ್ಷಕರಿಗೆ ಕಳುಹಿಸಿ. AI ಶಿಕ್ಷಕರಿಗೆ ಉತ್ತರಿಸಲಾಗದ ಪ್ರಶ್ನೆಗಳು ತಾನಾಗಿ ಕಳುಹಿಸಲ್ಪಡುತ್ತವೆ.
+Your doubt for the teacher|शिक्षक के लिए आपकी शंका|ಶಿಕ್ಷಕರಿಗೆ ನಿಮ್ಮ ಸಂದೇಹ
+Send to teacher|शिक्षक को भेजें|ಶಿಕ್ಷಕರಿಗೆ ಕಳುಹಿಸಿ
+My doubts|मेरी शंकाएँ|ನನ್ನ ಸಂದೇಹಗಳು
+Waiting for your teacher.|शिक्षक के उत्तर की प्रतीक्षा है।|ಶಿಕ್ಷಕರ ಉತ್ತರಕ್ಕಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ.
+Teacher:|शिक्षक:|ಶಿಕ್ಷಕ:
+Open|खुला|ತೆರೆದಿದೆ
+Resolved|हल हुआ|ಪರಿಹರಿಸಲಾಗಿದೆ
+Next question|अगला प्रश्न|ಮುಂದಿನ ಪ್ರಶ್ನೆ
+See score|स्कोर देखें|ಅಂಕ ನೋಡಿ
+Retry|दोबारा प्रयास|ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ
+Try again|फिर कोशिश करें|ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ
+Correct.|सही।|ಸರಿ.
+Not quite.|पूरी तरह सही नहीं।|ಸ್ವಲ್ಪ ತಪ್ಪು.
+Excellent. Try another subject or harder lessons.|बहुत बढ़िया। दूसरा विषय या कठिन पाठ आज़माएँ।|ಅತ್ಯುತ್ತಮ. ಇನ್ನೊಂದು ವಿಷಯ ಅಥವಾ ಕಠಿಣ ಪಾಠಗಳನ್ನು ಪ್ರಯತ್ನಿಸಿ.
+Good progress. Re-read the lesson for the ones you missed, then retry.|अच्छी प्रगति। जो छूटे उनका पाठ दोबारा पढ़ें, फिर कोशिश करें।|ಉತ್ತಮ ಪ್ರಗತಿ. ತಪ್ಪಿದವುಗಳ ಪಾಠ ಮತ್ತೆ ಓದಿ, ನಂತರ ಪ್ರಯತ್ನಿಸಿ.
+Review the lesson in Subjects first, then retry. Short, repeated practice helps most.|पहले विषयों में पाठ दोहराएँ, फिर कोशिश करें। छोटा, बार-बार अभ्यास सबसे उपयोगी है।|ಮೊದಲು ವಿಷಯಗಳಲ್ಲಿ ಪಾಠ ಪುನರ್ವಿಮರ್ಶಿಸಿ, ನಂತರ ಪ್ರಯತ್ನಿಸಿ. ಚಿಕ್ಕ, ಪುನರಾವರ್ತಿತ ಅಭ್ಯಾಸ ಹೆಚ್ಚು ಸಹಾಯಕ.
+Knowledge base|ज्ञान भंडार|ಜ್ಞಾನ ಭಂಡಾರ
+Sample educational content bundled for this demo. Not externally verified.|इस डेमो के लिए नमूना शैक्षिक सामग्री। बाहरी रूप से सत्यापित नहीं।|ಈ ಡೆಮೊಗಾಗಿ ಮಾದರಿ ಶೈಕ್ಷಣಿಕ ವಿಷಯ. ಹೊರಗಿನಿಂದ ಪರಿಶೀಲಿಸಿಲ್ಲ.
+Search topics|विषय खोजें|ವಿಷಯಗಳನ್ನು ಹುಡುಕಿ
+Search|खोजें|ಹುಡುಕಿ
+Downloads & offline|डाउनलोड और ऑफ़लाइन|ಡೌನ್‌ಲೋಡ್ ಮತ್ತು ಆಫ್‌ಲೈನ್
+You are online.|आप ऑनलाइन हैं।|ನೀವು ಆನ್‌ಲೈನ್‌ನಲ್ಲಿದ್ದೀರಿ.
+Check connection|कनेक्शन जाँचें|ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ
+weak|कमज़ोर|ದುರ್ಬಲ
+medium|मध्यम|ಮಧ್ಯಮ
+high|तेज़|ಹೆಚ್ಚು
+Saved on this device|इस डिवाइस पर सहेजा गया|ಈ ಸಾಧನದಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ
+Download everything|सब कुछ डाउनलोड करें|ಎಲ್ಲವನ್ನೂ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ
+Remove all|सब हटाएँ|ಎಲ್ಲವನ್ನೂ ತೆಗೆಯಿರಿ
+Download all|सभी डाउनलोड करें|ಎಲ್ಲಾ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ
+Download|डाउनलोड|ಡೌನ್‌ಲೋಡ್
+Remove|हटाएँ|ತೆಗೆಯಿರಿ
+Saved|सहेजा गया|ಉಳಿಸಲಾಗಿದೆ
+Sync|सिंक|ಸಿಂಕ್
+Sync now|अभी सिंक करें|ಈಗ ಸಿಂಕ್ ಮಾಡಿ
+Achievements|उपलब्धियाँ|ಸಾಧನೆಗಳು
+First diagnostic|पहली परीक्षा|ಮೊದಲ ಪರೀಕ್ಷೆ
+Three-answer streak|लगातार तीन सही उत्तर|ಸತತ ಮೂರು ಸರಿ ಉತ್ತರ
+Halfway there|आधा रास्ता पार|ಅರ್ಧ ದಾರಿ ಮುಗಿದಿದೆ
+All modules|सभी मॉड्यूल|ಎಲ್ಲಾ ಮಾಡ್ಯೂಲ್‌ಗಳು
+Earned|अर्जित|ಗಳಿಸಲಾಗಿದೆ
+In progress|प्रगति में|ಪ್ರಗತಿಯಲ್ಲಿದೆ
+Complete all five modules to unlock a certificate preview.|प्रमाणपत्र का पूर्वावलोकन पाने के लिए सभी पाँच मॉड्यूल पूरे करें।|ಪ್ರಮಾಣಪತ್ರ ಪೂರ್ವವೀಕ್ಷಣೆ ಪಡೆಯಲು ಎಲ್ಲಾ ಐದು ಮಾಡ್ಯೂಲ್‌ಗಳನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ.
+Certificate of completion|पूर्णता प्रमाणपत्र|ಪೂರ್ಣಗೊಳಿಸಿದ ಪ್ರಮಾಣಪತ್ರ
+Print|प्रिंट|ಮುದ್ರಿಸಿ
+Career guide|करियर मार्गदर्शिका|ವೃತ್ತಿ ಮಾರ್ಗದರ್ಶಿ
+Digital skills assistant|डिजिटल कौशल सहायक|ಡಿಜಿಟಲ್ ಕೌಶಲ್ಯ ಸಹಾಯಕ
+Data entry operator|डेटा एंट्री ऑपरेटर|ಡೇಟಾ ಎಂಟ್ರಿ ಆಪರೇಟರ್
+Junior web developer|जूनियर वेब डेवलपर|ಜೂನಿಯರ್ ವೆಬ್ ಡೆವಲಪರ್
+Software tester|सॉफ़्टवेयर टेस्टर|ಸಾಫ್ಟ್‌ವೇರ್ ಟೆಸ್ಟರ್
+Illustrative suggestions, not labor-market data.|ये केवल उदाहरण हैं, श्रम-बाज़ार के आँकड़े नहीं।|ಇವು ಉದಾಹರಣೆ ಸಲಹೆಗಳು ಮಾತ್ರ, ಕಾರ್ಮಿಕ ಮಾರುಕಟ್ಟೆ ಅಂಕಿಅಂಶಗಳಲ್ಲ.
+take the diagnostic|परीक्षा दें|ಪರೀಕ್ಷೆ ಬರೆಯಿರಿ
+lessons|पाठ|ಪಾಠಗಳು
+topics read|विषय पढ़े|ವಿಷಯಗಳು ಓದಿದೆ
+lessons read|पाठ पढ़े|ಪಾಠಗಳು ಓದಿದೆ
+done|पूरे|ಪೂರ್ಣ
+saved|सहेजे|ಉಳಿಸಿದೆ
+Recommended for you|आपके लिए सुझाया गया|ನಿಮಗೆ ಶಿಫಾರಸು
+Skills to build:|विकसित करने योग्य कौशल:|ಬೆಳೆಸಬೇಕಾದ ಕೌಶಲ್ಯಗಳು:
+Your next step:|आपका अगला कदम:|ನಿಮ್ಮ ಮುಂದಿನ ಹೆಜ್ಜೆ:
+You have covered the basics for this path. Keep practising.|आपने इस रास्ते की बुनियाद पूरी कर ली है। अभ्यास जारी रखें।|ಈ ಮಾರ್ಗದ ಮೂಲಗಳನ್ನು ನೀವು ಮುಗಿಸಿದ್ದೀರಿ. ಅಭ್ಯಾಸ ಮುಂದುವರಿಸಿ.
+How to get there|वहाँ कैसे पहुँचें|ಅಲ್ಲಿಗೆ ತಲುಪುವುದು ಹೇಗೆ
+Take the diagnostic test to find your level.|अपना स्तर जानने के लिए निदान परीक्षा दें।|ನಿಮ್ಮ ಮಟ್ಟ ತಿಳಿಯಲು ಪರೀಕ್ಷೆ ಬರೆಯಿರಿ.
+Finish the foundation modules and the subject lessons shown on each path.|बुनियादी मॉड्यूल और हर रास्ते में दिखाए गए विषयों के पाठ पूरे करें।|ಮೂಲಭೂತ ಮಾಡ್ಯೂಲ್‌ಗಳು ಮತ್ತು ಪ್ರತಿ ಮಾರ್ಗದಲ್ಲಿ ತೋರಿಸಿದ ವಿಷಯ ಪಾಠಗಳನ್ನು ಮುಗಿಸಿ.
+Build a small project, such as a marks calculator in Python.|एक छोटा प्रोजेक्ट बनाएँ, जैसे Python में अंक कैलकुलेटर।|ಒಂದು ಚಿಕ್ಕ ಪ್ರಾಜೆಕ್ಟ್ ಮಾಡಿ, ಉದಾ. Python ನಲ್ಲಿ ಅಂಕ ಕ್ಯಾಲ್ಕುಲೇಟರ್.
+Data analyst (trainee)|डेटा विश्लेषक (प्रशिक्षु)|ಡೇಟಾ ವಿಶ್ಲೇಷಕ (ಟ್ರೈನಿ)
+AI / ML trainee|AI / ML प्रशिक्षु|AI / ML ಟ್ರೈನಿ
+Help people and offices use computers, email and online services.|लोगों और दफ़्तरों को कंप्यूटर, ईमेल और ऑनलाइन सेवाएँ इस्तेमाल करने में मदद करें।|ಜನರು ಮತ್ತು ಕಚೇರಿಗಳಿಗೆ ಕಂಪ್ಯೂಟರ್, ಇಮೇಲ್ ಮತ್ತು ಆನ್‌ಲೈನ್ ಸೇವೆ ಬಳಸಲು ಸಹಾಯ ಮಾಡಿ.
+Enter and check records accurately in spreadsheets and databases.|स्प्रेडशीट और डेटाबेस में रिकॉर्ड सही ढंग से दर्ज करें और जाँचें।|ಸ್ಪ್ರೆಡ್‌ಶೀಟ್ ಮತ್ತು ಡೇಟಾಬೇಸ್‌ನಲ್ಲಿ ದಾಖಲೆಗಳನ್ನು ನಿಖರವಾಗಿ ನಮೂದಿಸಿ, ಪರಿಶೀಲಿಸಿ.
+Build and fix web pages and simple apps.|वेब पेज और सरल ऐप बनाएँ और ठीक करें।|ವೆಬ್ ಪುಟಗಳು ಮತ್ತು ಸರಳ ಆ್ಯಪ್‌ಗಳನ್ನು ರಚಿಸಿ, ಸರಿಪಡಿಸಿ.
+Find bugs by checking programs against clear conditions.|स्पष्ट शर्तों पर प्रोग्राम जाँचकर बग खोजें।|ಸ್ಪಷ್ಟ ಷರತ್ತುಗಳ ಆಧಾರದಲ್ಲಿ ಪ್ರೋಗ್ರಾಂ ಪರೀಕ್ಷಿಸಿ ಬಗ್‌ಗಳನ್ನು ಹುಡುಕಿ.
+Use numbers to find patterns and answer questions.|संख्याओं से पैटर्न खोजें और प्रश्नों के उत्तर दें।|ಸಂಖ್ಯೆಗಳಿಂದ ಮಾದರಿಗಳನ್ನು ಕಂಡುಹಿಡಿದು ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ.
+Help prepare data and check machine learning models.|डेटा तैयार करने और मशीन लर्निंग मॉडल जाँचने में मदद करें।|ಡೇಟಾ ಸಿದ್ಧಪಡಿಸಲು ಮತ್ತು ಮೆಷಿನ್ ಲರ್ನಿಂಗ್ ಮಾದರಿ ಪರಿಶೀಲಿಸಲು ಸಹಾಯ ಮಾಡಿ.
+Typing|टाइपिंग|ಟೈಪಿಂಗ್
+Internet safety|इंटरनेट सुरक्षा|ಇಂಟರ್ನೆಟ್ ಸುರಕ್ಷತೆ
+Basic computer use|कंप्यूटर का बुनियादी उपयोग|ಕಂಪ್ಯೂಟರ್‌ನ ಮೂಲ ಬಳಕೆ
+Accuracy|सटीकता|ನಿಖರತೆ
+Spreadsheets|स्प्रेडशीट|ಸ್ಪ್ರೆಡ್‌ಶೀಟ್
+Programming|प्रोग्रामिंग|ಪ್ರೋಗ್ರಾಮಿಂಗ್
+Problem solving|समस्या समाधान|ಸಮಸ್ಯೆ ಪರಿಹಾರ
+Logic|तर्क|ತರ್ಕ
+Attention to detail|बारीकी पर ध्यान|ವಿವರಗಳ ಕಡೆ ಗಮನ
+Statistics|सांख्यिकी|ಅಂಕಿಅಂಶ
+Data handling|डेटा प्रबंधन|ಡೇಟಾ ನಿರ್ವಹಣೆ
+Responsible AI|ज़िम्मेदार AI|ಜವಾಬ್ದಾರಿಯುತ AI`.split('\n').forEach(l=>{const p=l.split('|');D.set(p[0],[0,p[1],p[2]])});
+const P=[
+[/^Hello, (.*)$/,'नमस्ते, $1','ನಮಸ್ಕಾರ, $1'],
+[/^Question (\d+) of (\d+)$/,'प्रश्न $1 / $2','ಪ್ರಶ್ನೆ $1 / $2'],
+[/^(\d+) of (\d+) (done|saved|lessons|topics read|lessons read)$/,'$1 / $2 $3','$1 / $2 $3'],
+[/^(\d+) of (\d+)$/,'$1 / $2','$1 / $2'],
+[/^Practice: (.*)$/,'अभ्यास: $1','ಅಭ್ಯಾಸ: $1'],
+[/^Result: (.*?) \((\d+)%\)$/,'परिणाम: $1 ($2%)','ಫಲಿತಾಂಶ: $1 ($2%)'],
+[/^\((\d+)%\)\. Next:$/,'($1%)। अगला:','($1%). ಮುಂದೆ:'],
+[/^(weak|medium|high) bandwidth$/,'$1 बैंडविड्थ','$1 ಬ್ಯಾಂಡ್‌ವಿಡ್ತ್'],
+[/^(\w+) bandwidth: (\w+) lessons$/,'$1 बैंडविड्थ: $2 पाठ','$1 ಬ್ಯಾಂಡ್‌ವಿಡ್ತ್: $2 ಪಾಠಗಳು'],
+[/^(\d+) pending sync$/,'$1 सिंक बाकी','$1 ಸಿಂಕ್ ಬಾಕಿ'],
+[/^Sign out \((.*)\)$/,'साइन आउट ($1)','ಸೈನ್ ಔಟ್ ($1)'],
+[/^(Correct\.|Not quite\.) (.*)$/,'$1 $2','$1 $2'],
+[/^(\d+) correct answers in a row$/,'लगातार $1 सही उत्तर','ಸತತ $1 ಸರಿ ಉತ್ತರಗಳು'],
+[/^Streak: (\d+)\. .*$/,'सिलसिला: $1। लगातार 3 सही उत्तर से मॉड्यूल पूरा होता है; 2 गलती पर आसान दोहराव सुझाया जाता है।','ಸತತ: $1. ಸತತ 3 ಸರಿ ಉತ್ತರ ಮಾಡ್ಯೂಲ್ ಪೂರ್ಣಗೊಳಿಸುತ್ತದೆ; 2 ತಪ್ಪುಗಳಿದ್ದರೆ ಸುಲಭ ಪುನರಾವರ್ತನೆ ಸೂಚಿಸಲಾಗುತ್ತದೆ.'],
+[/^You scored (\d+) of (\d+)$/,'आपने $2 में से $1 अंक पाए','ನೀವು $2 ರಲ್ಲಿ $1 ಅಂಕ ಗಳಿಸಿದ್ದೀರಿ'],
+[/^Best score (\d+) of (\d+)$/,'सर्वश्रेष्ठ अंक $1 / $2','ಅತ್ಯುತ್ತಮ ಅಂಕ $1 / $2'],
+[/^~(\d+) min$/,'~$1 मिनट','~$1 ನಿಮಿಷ'],
+[/^Foundations: (.*)$/,'बुनियाद: $1','ಮೂಲಭೂತ: $1'],
+[/^Diagnostic: (\d+)% correct on this topic\.$/,'परीक्षा: इस विषय में $1% सही।','ಪರೀಕ್ಷೆ: ಈ ವಿಷಯದಲ್ಲಿ $1% ಸರಿ.'],
+[/^Goal: (.*?)\. (\d+) min\/day\. .*$/,'लक्ष्य: $1। $2 मिनट/दिन। योजना विषय और टॉपिक के अनुसार बनी है; परीक्षा में मिली कमियाँ पहले आती हैं।','ಗುರಿ: $1. $2 ನಿಮಿಷ/ದಿನ. ಯೋಜನೆ ವಿಷಯ ಮತ್ತು ಟಾಪಿಕ್ ಪ್ರಕಾರ ಇದೆ; ಪರೀಕ್ಷೆಯಲ್ಲಿ ಕಂಡ ಕೊರತೆಗಳು ಮೊದಲು ಬರುತ್ತವೆ.'],
+[/^Readiness: (\d+)%$/,'तैयारी: $1%','ಸಿದ್ಧತೆ: $1%'],
+[/^Paths matched to your level \((.*?)\) and goal: ([\s\S]*)\.$/,'आपके स्तर ($1) और लक्ष्य के अनुसार रास्ते: $2।','ನಿಮ್ಮ ಮಟ್ಟ ($1) ಮತ್ತು ಗುರಿಗೆ ಹೊಂದುವ ಮಾರ್ಗಗಳು: $2.'],
+[/^Suggested paths based on your level \((.*)\):$/,'आपके स्तर ($1) के आधार पर सुझाए गए रास्ते:','ನಿಮ್ಮ ಮಟ್ಟದ ($1) ಆಧಾರದ ಮೇಲೆ ಸೂಚಿತ ಮಾರ್ಗಗಳು:']];
+function t1(s,L){const m=s.match(/^(\s*)([\s\S]*?)(\s*)$/),c=m[2];if(!c)return s;const r=D.get(c);if(r&&r[L])return m[1]+r[L]+m[3];
+for(const p of P){const x=c.match(p[0]);if(x)return m[1]+p[L].replace(/\$(\d)/g,(_,i)=>t1(x[i]||'',L))+m[3]}return s}
+function xl(){document.documentElement.lang=S.lang;const L=LN[S.lang];if(!L)return;
+const w=document.createTreeWalker($('main'),NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);
+ns.forEach(n=>{const e=n.parentElement;if(!e||e.closest('pre,textarea,#lang,.msg'))return;if(e.tagName==='OPTION')e.value=e.value;const v=t1(n.nodeValue,L);if(v!==n.nodeValue)n.nodeValue=v});
+document.querySelectorAll('main [placeholder],main [aria-label]').forEach(e=>['placeholder','aria-label'].forEach(a=>{const v=e.getAttribute(a);if(v){const r=t1(v,L);if(r!==v)e.setAttribute(a,r)}}))}
+{const b0=bind,k0=kl;bind=function(){b0();xl()};kl=function(){k0();xl()}}
+
+try{if(S.user&&!sessionStorage.getItem('lbs'))logLogin('Returning session')}catch(e){}
+/* ===== LearnBridge v2 extension: Offline Mesh, Teach-Back AI, Learning-to-Action ===== */
+(function(){
+const h=s=>{let x=5381;s=String(s);for(let i=0;i<s.length;i++)x=((x<<5)+x+s.charCodeAt(i))|0;return(x>>>0).toString(16)};
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const MX=window.MX={};
+const st=document.createElement('style');
+st.textContent='.msg{padding:8px 12px;border-radius:10px;margin:6px 0;max-width:85%}.msg.ai{background:var(--gs);border:1.5px solid var(--bd)}.msg.me{background:var(--g);color:var(--on);margin-left:auto}.jr{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}.jr button{border:1.5px solid var(--g);background:var(--sf);color:var(--g);border-radius:20px;padding:4px 12px;font-weight:700;font-size:.9rem}.jr button.new{background:var(--hl);color:#1B1600}.sim{border-left:6px solid var(--wa)}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}ul.l{padding-left:18px;margin:.3em 0}';
+document.head.appendChild(st);
+Object.assign(T.en,{Mesh:'Offline Mesh',TeachBack:'Teach-Back AI',Action:'Learning-to-Action'});
+Object.assign(T.hi,{Mesh:'ऑफ़लाइन मेश',TeachBack:'सिखाकर सीखें',Action:'सीख से कार्य'});
+Object.assign(T.kn,{Mesh:'ಆಫ್‌ಲೈನ್ ಮೆಶ್',TeachBack:'ಕಲಿಸಿ ಕಲಿಯಿರಿ',Action:'ಕಲಿಕೆಯಿಂದ ಕ್ರಿಯೆ'});
+
+/* ---------- 1. OFFLINE MESH CLASSROOM (simulated links, real local logic) ---------- */
+const M=()=>{S.mesh=S.mesh||{packs:[],A:[],B:[],q:[],qa:[],cloud:[],log:[],nearby:false,drop:false,flaky:false,synced:false,codeIn:'',err:'',qz:null};return S.mesh};
+const logm=t=>{const m=M();m.log.unshift(new Date().toLocaleTimeString()+' · '+t);m.log=m.log.slice(0,10)};
+const pend=()=>{const m=M(),c=new Set(m.cloud.map(r=>r.id)),s=new Set();m.q.concat(m.qa).forEach(r=>{if(!c.has(r.id))s.add(r.id)});return s.size};
+const stage=()=>{const m=M();return pend()>0?3:(m.synced&&m.cloud.length)?4:(m.A.length||m.B.length)?2:m.nearby?1:0};
+const STG=['Offline','Nearby device connected','Content received','Progress pending sync','Cloud sync completed'];
+const upd=()=>{S.pend=pend();save();render()};
+const okRec=r=>r&&Number.isInteger(r.score)&&Number.isInteger(r.total)&&r.score>=0&&r.score<=r.total&&r.sig===h(r.id+r.score+r.total+r.pack);
+let X=null;
+function runX(){if(X.t)return;X.t=setInterval(()=>{const m=M();X.pct+=10;
+ if(m.drop&&!X.passed&&X.pct>=60){X.pct=60;X.passed=true;clearInterval(X.t);X.t=0;X.fail=true;logm('Link dropped at 60%. Partial data kept; Retry resumes.');if(view==='Mesh')render();return}
+ if(X.pct>=100){clearInterval(X.t);const p=m.packs.find(p=>p.id===X.id);
+  if(!p||h(JSON.stringify(p.core))!==p.sum){X.t=0;X.err='Checksum failed: pack rejected.';logm('Checksum failed, pack rejected');if(view==='Mesh')render();return}
+  if(!m[X.to].includes(X.id))m[X.to].push(X.id);logm(X.label+' complete (checksum verified)');X=null;return upd()}
+ if(view==='Mesh')render()},250)}
+MX.set=(k,v)=>{M()[k]=v;save()};
+MX.mk=()=>{const m=M(),k=$('#mt').value,code=($('#mc').value||'').trim().toUpperCase();
+ if(!/^[A-Z0-9-]{4,12}$/.test(code)){m.err='Class code must be 4–12 letters or numbers.';return render()}
+ const e=KB.find(e=>e[0]===k),core={topic:k,notes:e?e[2]:'',quiz:QB.filter(q=>q[0]===k).map(q=>[q[1],q[2],q[3]])};
+ const p={id:'P'+h(k+code+Date.now()),title:(TOP[k]||k)+' lesson pack',code,core,sum:h(JSON.stringify(core)),bytes:JSON.stringify(core).length};
+ m.err='';m.packs.push(p);logm('Teacher hub created: '+p.title);upd()};
+MX.dl=id=>{const m=M(),p=m.packs.find(x=>x.id===id);if(X)return;
+ if((m.codeIn||'').trim().toUpperCase()!==p.code){m.err='Access denied: enter the class code your teacher gave you.';return render()}
+ m.err='';X={id,to:'A',pct:0,label:'Teacher hub → Student A',passed:false};runX();render()};
+MX.share=id=>{const m=M();if(X||!m.nearby)return;X={id,to:'B',pct:0,label:'Student A → Student B (nearby)',passed:false};runX();render()};
+MX.retry=()=>{if(X&&X.fail){X.fail=false;runX();render()}};
+MX.scan=()=>{const m=M();m.nearby=!m.nearby;logm(m.nearby?'Nearby device connected (simulated link)':'Disconnected, now offline');upd()};
+MX.open=id=>{M().qz=id;render()};
+MX.quiz=()=>{const m=M(),p=m.packs.find(x=>x.id===m.qz);if(!p)return;
+ const sel=p.core.quiz.map((q,i)=>{const r=document.querySelector('input[name="q'+i+'"]:checked');return r?+r.value:-1});
+ if(sel.includes(-1)){m.err='Answer every question first.';return render()}
+ const sc=sel.filter((v,i)=>v===p.core.quiz[i][2]).length,n=p.core.quiz.length;
+ const att=m.q.filter(r=>r.pack===p.id).length+m.cloud.filter(r=>r.pack===p.id&&r.learner.indexOf('Student B')===0).length+1;
+ const id='R'+h('B|'+p.id+'|'+att);
+ m.q.push({id,learner:'Student B (Asha, demo)',pack:p.id,topic:p.core.topic,score:sc,total:n,t:new Date().toISOString(),sig:h(id+sc+n+p.id)});
+ m.err='';m.qz=null;m.synced=false;logm('Student B finished offline quiz '+sc+'/'+n+'; saved locally, pending sync');upd()};
+MX.mirror=()=>{const m=M();if(!m.nearby){m.err='Connect a nearby device first.';return render()}
+ const have=new Set(m.qa.map(r=>r.id));m.q.forEach(r=>{if(!have.has(r.id))m.qa.push(r)});logm('Progress copied B → A over nearby link (duplicates skipped)');upd()};
+MX.sync=(resend)=>{const m=M();
+ if(m.flaky){m.flaky=false;m.retry=(m.retry||0)+1;logm('Cloud sync failed (network dropped). Queue kept; retry #'+m.retry+' available');return upd()}
+ const c=new Map(m.cloud.map(r=>[r.id,r]));let nw=0,dup=0,bad=0;
+ (resend?m.cloud.slice():m.q.concat(m.qa)).forEach(r=>{if(!okRec(r)){bad++;return}if(c.has(r.id)){dup++;return}c.set(r.id,r);nw++;
+  if(r.score/r.total<.6){S.weakLog=S.weakLog||[];S.weakLog.push({name:r.learner,k:r.topic,q:'Offline quiz '+r.score+'/'+r.total,pick:'(offline mesh)',ans:'-',src:'Offline Mesh',t:r.t})}});
+ m.cloud=[...c.values()];if(!resend){m.q=[];m.qa=[]}m.synced=true;
+ logm('Cloud sync (simulated server): '+nw+' new, '+dup+' duplicates ignored, '+bad+' rejected');upd()};
+MX.reset=()=>{if(X&&X.t)clearInterval(X.t);X=null;S.mesh=null;S.pend=0;save();render()};
+function Mesh(){const m=M(),s=stage(),pk=m.packs;
+ const lib=a=>a.length?a.map(id=>{const p=pk.find(x=>x.id===id);return p?`<li>${esc(p.title)} <span class="note">· ${p.bytes} B · checksum verified</span></li>`:''}).join(''):'<li class="note">Nothing stored yet</li>';
+ const dq=[...new Map(m.q.concat(m.qa).map(r=>[r.id,r])).values()].filter(r=>!m.cloud.some(c=>c.id===r.id));
+ const qz=m.qz&&pk.find(p=>p.id===m.qz);
+ return`<h1>Offline Mesh Classroom</h1>
+<div class="card sim"><b>Simulation mode.</b> Device links on this page are <b>simulated inside the browser</b>. Real Bluetooth / Wi-Fi Direct sharing between phones needs a native app and is not available to a web page on every device. What is <b>really working</b> here: local storage of packs and progress, class-code access control, checksum verification, answer validation, duplicate-free sync by record ID, interrupted-transfer resume, and a retry queue. The "cloud" is a simulated store in this browser.</div>
+${m.err?`<p class="pill off" role="alert">${esc(m.err)}</p>`:''}
+<div class="row jr">${STG.map((x,i)=>`<span class="pill ${i<=s?'high':''}">${i===s?'● ':''}${x}</span>`).join('')}</div>
+${X?`<div class="card"><b>Transfer:</b> ${X.label}<div class="bar"><i style="width:${X.pct}%"></i></div><p class="note">${X.err||(X.fail?'Interrupted at '+X.pct+'%.':X.pct+'%')}</p>${X.fail?'<button class="btn" onclick="MX.retry()">Retry (resume)</button>':''}</div>`:''}
+<div class="cols">
+<div class="card"><h3>Teacher classroom hub</h3><p class="note">Facilitator tablet. Create a pack and keep it for nearby students.</p>
+<label for="mt">Topic</label><select id="mt">${ORDER.map(k=>`<option value="${k}">${TOP[k]}</option>`).join('')}</select>
+<label for="mc">Class code</label><input id="mc" value="CLASS7A" maxlength="12">
+<button class="btn" style="margin-top:8px" onclick="MX.mk()">Create lesson pack</button>
+<ul class="l">${pk.map(p=>`<li>${esc(p.title)} <span class="note">code ${esc(p.code)}</span></li>`).join('')||'<li class="note">No packs yet</li>'}</ul></div>
+<div class="card"><h3>Student A (Ravi)</h3><p class="note">Nearby learners: ${m.nearby?'Student B (Asha) – simulated link':'none found'}</p>
+<button class="btn alt" onclick="MX.scan()">${m.nearby?'Disconnect nearby link':'Scan nearby devices'}</button>
+<label for="dc">Class code</label><input id="dc" value="${esc(m.codeIn)}" oninput="MX.set('codeIn',this.value)">
+${pk.map(p=>`<div class="row" style="margin-top:6px"><button class="btn" ${X?'disabled':''} onclick="MX.dl('${p.id}')">Receive: ${esc(TOP[p.core.topic])}</button>${m.A.includes(p.id)?`<button class="btn alt" ${(!m.nearby||X)?'disabled':''} onclick="MX.share('${p.id}')">Share to B</button>`:''}</div>`).join('')}
+<label><input type="checkbox" ${m.drop?'checked':''} onchange="MX.set('drop',this.checked)"> Simulate a dropped link during transfer</label>
+<p><b>Offline library</b></p><ul class="l">${lib(m.A)}</ul></div>
+<div class="card"><h3>Student B (Asha)</h3><p><b>Offline library</b></p><ul class="l">${lib(m.B)}</ul>
+${m.B.map(id=>`<button class="btn" onclick="MX.open('${id}')">Take offline quiz</button>`).join(' ')}
+<button class="btn alt" style="margin-top:6px" onclick="MX.mirror()">Share progress with A</button></div></div>
+${qz?`<div class="card"><h3>Offline quiz: ${esc(TOP[qz.core.topic])}</h3>${qz.core.quiz.map((q,i)=>`<fieldset><legend>${esc(q[0])}</legend>${q[1].map((o,j)=>`<label style="display:block"><input type="radio" name="q${i}" value="${j}"> ${esc(o)}</label>`).join('')}</fieldset>`).join('')}<button class="btn" onclick="MX.quiz()">Submit (saved on this device)</button></div>`:''}
+<div class="cols"><div class="card"><h3>Pending sync queue (${pend()})</h3><ul class="l">${dq.map(r=>`<li>${esc(r.learner)}: ${esc(TOP[r.topic])} ${r.score}/${r.total} <span class="pill">pending</span></li>`).join('')||'<li class="note">Queue empty</li>'}</ul></div>
+<div class="card"><h3>Sync dashboard</h3><label><input type="checkbox" ${m.flaky?'checked':''} onchange="MX.set('flaky',this.checked)"> Simulate failed first sync</label>
+<div class="row" style="margin-top:8px"><button class="btn" onclick="MX.sync()">A gets internet: sync</button><button class="btn alt" onclick="MX.sync(true)">Re-send (test duplicates)</button><button class="btn alt" onclick="MX.reset()">Reset demo</button></div>
+<p><b>Cloud dashboard (simulated)</b></p><ul class="l">${m.cloud.map(r=>`<li>${esc(r.learner)}: ${esc(TOP[r.topic])} ${r.score}/${r.total}</li>`).join('')||'<li class="note">No cloud records</li>'}</ul></div></div>
+<div class="card"><h3>Activity log</h3><ul class="l">${m.log.map(l=>`<li class="note">${esc(l)}</li>`).join('')||'<li class="note">No activity yet</li>'}</ul></div>`}
+
+/* ---------- 2. TEACH-BACK AI (rule-based demo mode) ---------- */
+const TB={
+loop:{c:[['Repeats steps',/repeat|again|over and over|many times|iterat|cycle/i,'Ooh! What does the loop do with the steps: once, or something else?','A loop repeats the same steps again and again.'],['Knows when it stops',/stop|until|end|finish|count|times|range|while|\d/i,'How does the loop know when to stop? Does it just go on?','A loop stops when its count finishes or its condition becomes false.']],
+ m:[[/(only|just)\s+(runs?|once|one time)|loops? (runs?|goes?) once/i,'You said a loop runs only once','If I say "clap three times", how many claps happen? What would a loop do there?','A for-loop repeats a fixed number of times: for i in 1..3 runs three times.'],[/never stop|doesn.?t stop|forever|infinite/i,'You said loops never stop','If a loop never stopped, would my game ever finish? What could tell it to stop?','Normal loops stop when the count ends or the condition fails. Only a mistake makes an endless loop.']],
+ l:'A loop repeats steps. Example: for i in 1..3: print(i) prints 1, 2, 3, then stops.',ex:'Can you give me an example I can try, like counting?'},
+cond:{c:[['Condition is tested',/check|test|decide|true|false|condition|\bif\b|question/i,'How does the computer decide which way to go?','An if statement first tests a condition that is true or false.'],['Only one branch runs',/else|otherwise|only one|one of|either|other way/i,'What happens when the condition is NOT true?','If the condition is false, the else part runs instead.']],
+ m:[[/(both|all)\b.*(run|execute|happen|work)/i,'You said both branches run','If I wear a raincoat only if it rains, do I wear it AND skip it? Which one happens?','Only one branch runs: the if part when true, otherwise the else part.']],
+ l:'if checks a condition. Example: if marks >= 40: pass else: retry. Only one branch runs.',ex:'Can you show me an example with marks or weather?'},
+prog:{c:[['Variables store values',/stor|hold|remember|keep|box|container|label|name/i,'Where does the computer keep the number it needs later?','A variable is a named place that stores a value, like age = 12.'],['Algorithms are ordered steps',/step|order|instruction|recipe|method|one by one/i,'Does the order of the steps matter when I follow them?','An algorithm is ordered steps that solve a task.']],
+ m:[[/(never|cannot|can.?t|doesn.?t|does not)\s+(change|vary)|fixed value|variable.*constant/i,'You said variables cannot change','If my score is 0 and I win a point, what happens to the box called score?','A variable can be updated: score = score + 1.']],
+ l:'A variable stores a value. An algorithm is ordered steps. Example: total = price * 3.',ex:'Can you give me an example, like adding up prices?'},
+dl:{c:[['Strong passwords',/password|strong|letters|symbol|number|long/i,'What makes a password hard for a stranger to guess?','Mix letters, numbers and symbols, and make it long.'],['Never share OTPs',/otp|never share|verify|fake|scam|source|secret/i,'What should I do if a message asks for my OTP?','Never share an OTP. Verify the source before you click or reply.']],
+ m:[[/(same|one) password.*(everywhere|all|every)|share.*otp.*(safe|ok|fine)/i,'You said that reusing one password or sharing an OTP is fine','If one website leaks my password, what could happen to my other accounts?','Use different passwords and never share OTPs.']],
+ l:'Use strong passwords, never share OTPs, and verify sources before you trust a message.',ex:'Can you give me an example of a scam message?'}};
+let tbk=null,tbs={chat:[],show:false,last:null};
+const tbList=k=>(S.tb&&S.tb[k])||[];
+function an(k,t){const d=TB[k],w=t.trim().split(/\s+/).filter(Boolean).length;
+ const cov=d.c.filter(c=>c[1].test(t)),miss=d.c.filter(c=>!c[1].test(t)),mis=d.m.filter(m=>m[0].test(t));
+ const ex=/for example|for instance|e\.g|like when|such as|imagine|suppose|=|print/i.test(t);
+ const cs=Math.round(55*cov.length/d.c.length),es=ex?20:0,cl=Math.round(15*Math.min(w,15)/15)+(/[.!?]/.test(t)&&w>=8?10:0);
+ return{cov,miss,mis,ex,w,cs,es,cl,tot:clamp(cs+es+cl-20*mis.length,0,100)}}
+MX.tbSel=k=>{tbk=k;tbs={chat:[],show:false,last:null};render()};
+MX.tbSend=()=>{const k=tbk,d=TB[k],t=($('#tbin').value||'').trim();if(!t)return;
+ const a=an(k,t);let r;
+ if(a.w<5)r='I did not get that yet! Can you explain it in a few more words, like to a 7-year-old?';
+ else if(a.mis.length)r=a.mis[0][2];else if(a.miss.length)r=a.miss[0][2];else if(!a.ex)r=d.ex;
+ else r='Ooh, now I get it! I could teach this to my friend. Thank you, teacher!';
+ tbs.chat.push({r:'me',t},{r:'ai',t:r});tbs.last=a;
+ S.tb=S.tb||{};(S.tb[k]=S.tb[k]||[]).push({s:a.tot,t:new Date().toISOString(),mis:a.mis.length,cov:a.cov.length});
+ if(a.tot>=70){S.tbm=S.tbm||{};S.tbm[k]=1}save();render()};
+MX.tbLesson=()=>{tbs.show=!tbs.show;render()};
+MX.tbRetry=()=>{tbs.chat.push({r:'ai',t:'Okay teacher, let us try again! Explain it to me once more.'});tbs.show=false;render();const e=$('#tbin');if(e)e.focus()};
+MX.mic=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;const r=new SR();r.lang={en:'en-IN',hi:'hi-IN',kn:'kn-IN'}[S.lang]||'en-IN';
+ r.onresult=e=>{$('#tbin').value=e.results[0][0].transcript};r.onerror=()=>{$('#tbmsg').textContent='Voice input failed. Please type instead.'};r.start();$('#tbmsg').textContent='Listening…'};
+function TeachBack(){const ks=Object.keys(TB);if(!tbk){const w=weak();tbk=w&&TB[w.k]?w.k:'loop'}
+ const k=tbk,d=TB[k],a=tbs.last,at=tbList(k),SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const best=at.length?Math.max(...at.map(x=>x.s)):0,delta=at.length>1?at[at.length-1].s-at[0].s:null;
+ return`<h1>Teach-Back AI: learn by teaching</h1>
+<div class="card sim"><b>Demo mode.</b> No live AI API is configured. Feedback below comes from a <b>rule-based analysis</b> of your text using sample concept and misconception patterns for four topics. It is not a live AI response.</div>
+<div class="card"><label for="tbt">Topic you have learned ${S.done[k]?'(marked done)':''}</label><select id="tbt" onchange="MX.tbSel(this.value)">${ks.map(x=>`<option value="${x}" ${x===k?'selected':''}>${TOP[x]}${S.done[x]?' ✔':''}</option>`).join('')}</select>
+<p class="note">Your plan's next weak topic is preselected. Stuck? Ask the <a href="#" data-v="Tutor">AI Tutor</a> first.</p></div>
+<div class="card"><h3>🧒 Pico, the curious learner (AI character)</h3>
+<div class="msg ai">Hi! I am 7 and I want to learn about <b>${esc(TOP[k])}</b>. Can you teach me?</div>
+${tbs.chat.map(c=>`<div class="msg ${c.r}">${esc(c.t)}</div>`).join('')}
+<label for="tbin">Your explanation (explain it like to a younger student)</label><textarea id="tbin" rows="3"></textarea>
+<div class="row" style="margin-top:8px"><button class="btn" onclick="MX.tbSend()">Send explanation</button><button class="btn alt" ${SR?'':'disabled'} onclick="MX.mic()">🎤 Speak</button><button class="btn alt" onclick="MX.tbRetry()">Retry explanation</button></div>
+<p class="note" id="tbmsg">${SR?'':'Voice input is not supported in this browser; please type.'}</p></div>
+${a?`<div class="card"><h3>Analysis (rule-based demo)</h3>
+<p>Concepts covered: <b>${a.cov.map(c=>esc(c[0])).join(', ')||'none yet'}</b><br>Missing: <b>${a.miss.map(c=>esc(c[0])).join(', ')||'none'}</b><br>Example given: <b>${a.ex?'yes':'not yet'}</b></p>
+${a.mis.length?`<p class="pill weak">Misconception detected</p><ul class="l">${a.mis.map(m=>`<li>${esc(m[1])}</li>`).join('')}</ul>`:''}
+<p class="note">Concept ${a.cs}/55 · Example ${a.es}/20 · Clarity ${a.cl}/25${a.mis.length?' · Misconception −'+20*a.mis.length:''}</p>
+<button class="btn alt" onclick="MX.tbLesson()">${tbs.show?'Hide':'Show'} targeted mini-lesson</button>
+${tbs.show?`<div class="card" style="margin-top:10px"><h3>Mini-lesson</h3><ul class="l">${a.mis.map(m=>`<li><b>Fix:</b> ${esc(m[3])}</li>`).join('')}${a.miss.map(c=>`<li><b>Missing – ${esc(c[0])}:</b> ${esc(c[3])}</li>`).join('')}${!a.ex?'<li><b>Add an example:</b> '+esc(d.l)+'</li>':''}${!a.mis.length&&!a.miss.length&&a.ex?'<li>No gaps found. Great teaching!</li>':''}</ul></div>`:''}</div>`:''}
+<div class="card"><h3>Mastery</h3><div class="bar"><i style="width:${best}%"></i></div><p>Best score <b>${best}/100</b> · ${best>=70?'Mastered':best>=40?'Developing':'Emerging'} · Attempts: ${at.length}${delta===null?'':' · Change since first attempt: '+(delta>=0?'+':'')+delta}</p>
+<p class="note">${at.map(x=>x.s).join(' → ')||'No attempts yet'}</p></div>`}
+
+/* ---------- 3. LEARNING-TO-ACTION CHALLENGE ENGINE ---------- */
+const AC={
+math:{t:'Household budget analyser',sub:'Mathematics',b:'Data Budgeter',st:['Note one week of (sample or anonymised) spending items.','Group the items into categories: food, travel, school, other.','Add each category total and work out its percentage of the whole.','Draw a bar chart on paper or in a free spreadsheet.','Find the biggest category and suggest one realistic saving.','Write a 5-line summary with a target for next week.'],con:'Percentages, data categories, averages and bar charts.',saf:'Do not publish real family financial details; use anonymised numbers.',kw:/percent|total|categor|chart|average|saving|budget|%/gi},
+env:{t:'Household waste audit and recycling plan',sub:'Environmental Studies',b:'Eco Auditor',st:['Collect one day of dry household waste (clean items only).','Sort it into plastic, paper, metal, glass and other.','Weigh or count each group and record it in a table.','Find which group is largest and why.','Plan how to reduce, reuse or recycle the top two groups.','Present your plan in a poster or short note.'],con:'Data collection, ratios, waste segregation and the reduce–reuse–recycle idea.',saf:'Wear gloves. Never touch sharp, medical or food-contaminated waste. Wash hands afterwards and ask an adult first.',kw:/waste|recycl|plastic|segregat|reduce|reuse|compost|audit|kg/gi},
+prog:{t:'Community helper calculator',sub:'Programming',b:'Code for Community',lk:'prog',st:['Pick a small community problem (e.g. shop bill or water-tank use).','List the inputs and the output you need.','Write the algorithm as numbered steps.','Code it or write pseudocode using variables, e.g. total = price * qty.','Test with three different inputs and note the results.','Explain how it helps and one way to improve it.'],con:'Variables, algorithms and testing.',saf:'Use sample data only; do not enter real personal information.',kw:/variable|input|output|total|step|algorithm|code|test/gi},
+cond:{t:'Decision flowchart for a community problem',sub:'Programming',b:'Decision Designer',lk:'cond',st:['Choose a yes/no decision (e.g. which bus to take, when to water plants).','List every condition that matters.','Draw a flowchart with decision diamonds.','Write each path as if / else.','Test the chart with three real cases.','Explain which path was most surprising.'],con:'Conditions, if / else branches and flowcharts.',saf:'No special safety needs. Keep example data free of private details.',kw:/\bif\b|else|condition|decision|flowchart|yes|\bno\b|branch/gi},
+loop:{t:'Pattern and tally helper',sub:'Programming',b:'Pattern Maker',lk:'loop',st:['Choose a repeated task (attendance tally, multiplication table).','Write the steps that repeat.','Decide how many times, or until when, it repeats.','Write it as a loop in code or pseudocode.','Run it for two different counts.','Explain what would go wrong without a loop.'],con:'Loops, repetition, counters and stopping conditions.',saf:'No special safety needs.',kw:/loop|repeat|\bfor\b|while|count|times|stop|each/gi},
+dl:{t:'Digital safety awareness kit',sub:'Digital literacy',b:'Digital Guardian',lk:'dl',st:['List three online risks people near you face.','Write simple rules for strong passwords and OTP safety.','Design a one-page poster or card.','Show it to two people and ask what is unclear.','Improve it using their feedback.','Write what you learned.'],con:'Strong passwords, OTP safety and verifying sources.',saf:'Never use real passwords or OTPs in examples.',kw:/password|otp|scam|verify|safe|https|phish|secret/gi},
+net:{t:'Local connectivity survey',sub:'Internet basics',b:'Connectivity Mapper',lk:'net',st:['Ask 5 people (with permission) where signal is strong or weak.','Record places, times and rough speed (fast / slow / none).','Mark them on a hand-drawn map.','Find a pattern and explain what may cause it.','Suggest a way to share content offline in weak spots.','Summarise your findings.'],con:'How browsers, servers and bandwidth work, and why offline sharing helps.',saf:'Ask permission and do not collect names or phone numbers.',kw:/signal|speed|server|browser|bandwidth|offline|network|slow/gi}};
+let AF={k:'math',mat:'',bud:'No-cost',time:45,diff:'Core',team:'Individual'};
+const badges=()=>(S.port||[]).map(p=>p.badge);
+const distinct=(s,re)=>new Set((s.match(re)||[]).map(x=>x.toLowerCase())).size;
+MX.gen=()=>{AF={k:$('#ak').value,mat:$('#am').value.trim(),bud:$('#ab').value,time:+$('#at').value||30,diff:$('#ad').value,team:$('#ap').value};
+ const d=AC[AF.k];let steps=d.st.slice(0,AF.time<30?4:6);
+ if(AF.diff==='Challenge')steps.push('Stretch: compare two approaches and justify your choice.');
+ if(AF.diff==='Easy')steps=steps.slice(0,4);
+ if(AF.team==='Team')steps.unshift('Assign roles: planner, builder, tester, presenter.');
+ S.act={cfg:AF,steps,cl:steps.map(()=>false),res:null};save();render()};
+MX.ck=i=>{S.act.cl[i]=!S.act.cl[i];save()};
+MX.sub=()=>{const a=S.act,d=AC[a.cfg.k],txt=($('#as').value||'').trim(),f=$('#af').files,files=[...(f||[])].map(x=>x.name);
+ if(txt.split(/\s+/).length<30){a.err='Please describe your project in at least 30 words.';return render()}
+ const w=txt.split(/\s+/).length,done=a.cl.filter(Boolean).length;
+ const cr=[['Creativity',clamp(Math.floor(w/20)+distinct(txt,/own|new|different|improv|invent|design|local|unique|creative/gi),0,5),'Original ideas and personal touches'],
+ ['Concept understanding',clamp(Math.round(distinct(txt,d.kw)*1.25),0,5),'Uses key ideas: '+d.con],
+ ['Practical application',clamp(distinct(txt,/made|built|used|tested|measured|collected|recorded|materials?|steps?/gi)+(files.length?2:0)+(done===a.cl.length?1:0),0,5),'Real actions, evidence and a completed checklist'],
+ ['Problem solving',clamp(distinct(txt,/problem|because|so that|solve|fixed|improv|result|learn|challenge|why|next time/gi),0,5),'Explains problems, reasons and results']];
+ const tot=cr.reduce((s,c)=>s+c[1],0),pass=tot>=11;
+ a.res={cr,tot,pass,files,txt};a.err='';
+ if(pass){S.port=S.port||[];const old=S.port.find(p=>p.k===a.cfg.k),e={id:old?old.id:'C'+h(a.cfg.k+Date.now()),k:a.cfg.k,title:d.t,score:tot,badge:d.b,t:new Date().toISOString(),files,sum:txt.slice(0,140)};
+  if(old){if(tot>old.score)Object.assign(old,e)}else S.port.push(e)}
+ save();render()};
+function nextCh(){const done=new Set((S.port||[]).map(p=>p.k)),w=weak(),r=S.act&&S.act.res;let k=w&&AC[w.k]&&!done.has(w.k)?w.k:Object.keys(AC).find(x=>!done.has(x));
+ if(!k)return'You completed every challenge. Try a harder version of your best one.';
+ const low=r?r.cr.slice().sort((a,b)=>a[1]-b[1])[0][0]:'';
+ return`Next: <b>${esc(AC[k].t)}</b>${w&&w.k===k?' (matches your weak topic in the learning plan)':''}${low?'. Focus on improving <b>'+esc(low)+'</b>.':'.'}`}
+function Action(){const a=S.act,d=a&&AC[a.cfg.k],w=weak();
+ const sel=k=>AF.k===k?'selected':'';
+ return`<h1>Learning-to-Action Challenge Engine</h1>
+<div class="card sim"><b>Demo mode.</b> Challenges come from a built-in template library and are scaled by your inputs. Rubric scores come from a transparent keyword and evidence check, not a live AI. Only file <b>names</b> are recorded; files are not uploaded.</div>
+<div class="card"><div class="cols">
+<div><label for="ak">Subject / topic</label><select id="ak">${Object.keys(AC).map(k=>`<option value="${k}" ${sel(k)}>${AC[k].sub}: ${AC[k].t}</option>`).join('')}</select>
+<label for="am">Materials you have</label><input id="am" value="${esc(AF.mat)}" placeholder="e.g. notebook, old bottles, phone"></div>
+<div><label for="ab">Budget</label><select id="ab">${['No-cost','Under ₹50','Under ₹200'].map(x=>`<option ${AF.bud===x?'selected':''}>${x}</option>`).join('')}</select>
+<label for="at">Minutes available</label><input id="at" type="number" min="10" max="240" value="${AF.time}"></div>
+<div><label for="ad">Difficulty</label><select id="ad">${['Easy','Core','Challenge'].map(x=>`<option ${AF.diff===x?'selected':''}>${x}</option>`).join('')}</select>
+<label for="ap">Participation</label><select id="ap">${['Individual','Team'].map(x=>`<option ${AF.team===x?'selected':''}>${x}</option>`).join('')}</select></div></div>
+${w&&AC[w.k]?`<p class="note">Your learning plan's weak topic is <b>${esc(TOP[w.k])}</b>: try the matching challenge.</p>`:''}
+<button class="btn" onclick="MX.gen()">Generate challenge</button></div>
+${a?`<div class="card sub"><h2>${esc(d.t)}</h2><p>Goal: build something real using ${esc(a.cfg.mat||'items you already have')}. Budget: <b>${esc(a.cfg.bud)}</b> · ${a.cfg.time} min · ${esc(a.cfg.diff)} · ${esc(a.cfg.team)}</p>
+${a.cfg.bud==='No-cost'?'<p class="note">No-cost mode: use only what you already have or free apps.</p>':''}
+${d.lk?`<p>Linked lesson: <b>${esc(TOP[d.lk])}</b> ${S.done[d.lk]?'(completed)':'(not completed yet)'} <button class="btn alt" data-v="Plan">Open plan</button></p>`:''}
+<p><b>Concepts used:</b> ${esc(d.con)}</p><p class="pill warn">Safety: ${esc(d.saf)}</p>
+<h3>Task checklist (~${Math.round(a.cfg.time/a.steps.length)} min each)</h3>${a.steps.map((s,i)=>`<label style="display:block"><input type="checkbox" ${a.cl[i]?'checked':''} onchange="MX.ck(${i})"> ${esc(s)}</label>`).join('')}</div>
+<div class="card"><h3>Submit your project</h3>${a.err?`<p class="pill off" role="alert">${esc(a.err)}</p>`:''}
+<label for="as">Describe what you did, what you learned and any problems you solved</label><textarea id="as" rows="5"></textarea>
+<label for="af">Photos, documents or code (optional)</label><input id="af" type="file" multiple>
+<button class="btn" style="margin-top:8px" onclick="MX.sub()">Evaluate with rubric</button></div>`:''}
+${a&&a.res?`<div class="card"><h3>Rubric result: ${a.res.tot}/20 ${a.res.pass?'· Passed':'· Not yet (11 needed)'}</h3>
+${a.res.cr.map(c=>`<p style="margin:.3em 0"><b>${c[0]}</b> ${c[1]}/5 <span class="note">${esc(c[2])}</span></p><div class="bar"><i style="width:${c[1]*20}%"></i></div>`).join('')}
+${a.res.files.length?`<p class="note">Files recorded: ${a.res.files.map(esc).join(', ')}</p>`:''}
+${a.res.pass?`<p class="pill high">🏅 Badge earned: ${esc(d.b)}. Added to your portfolio.</p>`:'<p>Revise your description and submit again.</p>'}
+<p>${nextCh()}</p></div>`:''}
+<div class="card"><h3>Portfolio</h3>${(S.port||[]).map(p=>`<p><b>${esc(p.title)}</b> · ${p.score}/20 · 🏅 ${esc(p.badge)}<br><span class="note">${esc(p.sum)}…</span></p>`).join('')||'<p class="note">No completed challenges yet.</p>'}</div>`}
+
+/* ---------- integration with existing pages ---------- */
+const NEW={Mesh,TeachBack,Action};
+const r0=render;render=function(){if(NEW[view]){nav();$('#v').innerHTML=S.user?NEW[view]():onboard();bind();return}r0()};
+const D0=Dashboard;Dashboard=function(){const J=[['Diagnose','Diagnostic'],['Personalise','Plan'],['Learn','Subjects'],['Teach-Back','TeachBack'],['Practise','Practice'],['Build','Action'],['Prove','Ach'],['Guide','Career']];
+ const ks=Object.keys(TB),avg=Math.round(ks.reduce((s,k)=>s+(tbList(k).length?Math.max(...tbList(k).map(x=>x.s)):0),0)/ks.length),b=badges();
+ return D0()+`<h2>Your learner journey</h2><div class="jr">${J.map((x,i)=>`<button class="${['TeachBack','Action'].includes(x[1])?'new':''}" data-v="${x[1]}">${i+1}. ${x[0]}</button>`).join('')}</div>
+<div class="grid"><div class="card"><h3>Teach-Back mastery</h3><p>${avg}% average</p><div class="bar"><i style="width:${avg}%"></i></div><button class="btn alt" data-v="TeachBack">Teach it back</button></div>
+<div class="card"><h3>Challenges done</h3><p>${(S.port||[]).length} of ${Object.keys(AC).length}</p><button class="btn alt" data-v="Action">Build something</button></div>
+<div class="card"><h3>Offline status</h3><p>${STG[stage()]}</p><p class="note">${pend()} pending sync</p><button class="btn alt" data-v="Mesh">Mesh classroom</button></div>
+<div class="card"><h3>Skill badges</h3><p>${b.length?b.map(x=>'🏅 '+esc(x)).join('<br>'):'None yet'}</p></div></div>`};
+const T0=Teacher;Teacher=function(){const m=M();return T0()+`<div class="card"><h3>Offline mesh progress (after cloud sync)</h3><ul class="l">${m.cloud.map(r=>`<li>${esc(r.learner)}: ${esc(TOP[r.topic])} ${r.score}/${r.total} <span class="note">${esc(fmt(r.t))}</span></li>`).join('')||'<li class="note">Nothing synced yet</li>'}</ul><h3>Teach-Back and challenges</h3><p class="note">${Object.keys(S.tb||{}).map(k=>TOP[k]+': best '+Math.max(...S.tb[k].map(x=>x.s))).join(' · ')||'No Teach-Back attempts yet'} · ${(S.port||[]).length} challenge(s) completed</p></div>`};
+const A0=Ach;Ach=function(){return A0()+`<div class="card"><h3>Skill badges and project portfolio</h3>${(S.port||[]).map(p=>`<p>🏅 <b>${esc(p.badge)}</b>: ${esc(p.title)} (${p.score}/20)</p>`).join('')||'<p class="note">Complete a Learning-to-Action challenge to earn a badge.</p>'}<button class="btn alt noprint" onclick="window.print()">Print / save portfolio</button></div>`};
+const Tu0=Tutor;Tutor=function(){return Tu0()+`<div class="card"><h3>Understood it? Teach it back.</h3><p class="note">Explain this topic to Pico, a curious younger learner.</p><button class="btn" data-v="TeachBack">Open Teach-Back</button></div>`};
+S.pend=pend();
+
+/* ===== v3 upgrade: student home, teacher insight, honest status, real downloads ===== */
+const pc=(a,b)=>b?Math.round(100*a/b):0;
+const nLessons=()=>Object.values(SUB).reduce((s,x)=>s+x.l.length,0);
+const overall=()=>pc(Object.keys(S.done||{}).length+Object.values(S.read||{}).filter(Boolean).length,ORDER.length+nLessons());
+const wkDays=()=>new Set((S.logins||[]).filter(l=>S.user&&l.name===S.user.name&&l.type!=='Sign out'&&Date.now()-new Date(l.t)<6048e5).map(l=>new Date(l.t).toDateString())).size;
+function snap(){const o=overall(),d=wkDays(),ns=nextStep(),me=S.user.name;
+ const W=weakData().filter(t=>t.stu.has(me)).slice(0,3),M=ORDER.filter(k=>S.done[k]).map(k=>TOP[k]);
+ const why=!ns?'You have finished every planned step. Retake the diagnostic to refresh your plan.':/^f\|/.test(ns.key)&&/gap/.test(ns.label)?'Recommended because your diagnostic found a gap in this topic.':/^f\|/.test(ns.key)?'Recommended to revise a foundation topic before moving on.':/^p\|/.test(ns.key)?'Recommended because a practice quiz checks what you just read.':'Recommended because it is the next lesson on the path for your goal.';
+ return `<h2>Your progress</h2><div class="grid"><div class="card"><h3>Overall progress</h3><p class="kpi">${o}%</p><div class="bar"><i style="width:${o}%"></i></div><p class="note">Foundation modules and subject lessons completed.</p></div>
+<div class="card"><h3>Weekly goal</h3><p class="kpi">${Math.min(d,5)} of 5 days</p><div class="bar"><i style="width:${Math.min(d,5)*20}%"></i></div><p class="note">Study on 5 days this week (about ${S.user.time} min a day).</p></div>
+<div class="card"><h3>Mastered</h3><p>${M.join(', ')||'Nothing yet. Three correct answers in a row completes a module.'}</p></div>
+<div class="card"><h3>Needs practice</h3><p>${W.map(t=>esc(TOP[t.k]||t.k)+(t.avg!==null?' ('+t.avg+'%)':'')).join(', ')||'No weak topics recorded yet.'}</p></div></div>
+<div class="card"><h3>Next recommended step</h3><p>${ns?ns.label:'All planned steps done.'}</p><p class="why">${why}</p></div>`}
+const D1=Dashboard;Dashboard=function(){const h=D1();return h.replace('<h2>Your learner journey</h2>',snap()+'<h2>Your learner journey</h2>')+
+`<details class="card"><summary><b>Prototype status: what is real and what is simulated</b></summary><div class="scroll"><table class="status"><thead><tr><th>Feature</th><th>Status in this prototype</th></tr></thead><tbody>
+<tr><td>Offline Mesh</td><td>Simulated in the browser. No Bluetooth or Wi-Fi Direct transfer.</td></tr>
+<tr><td>Cloud sync</td><td>Simulated locally. No server, no multi-device sync.</td></tr>
+<tr><td>Teach-Back and challenge scoring</td><td>Rule-based keyword feedback, not an AI model.</td></tr>
+<tr><td>AI tutor</td><td>Answers from a bundled sample knowledge base.</td></tr>
+<tr><td>Offline downloads</td><td>"Saved" marks text in browser storage. Use "Download lesson notes" for a real file.</td></tr>
+<tr><td>Accounts and data</td><td>Stored in this browser only. No authentication or database.</td></tr></tbody></table></div>
+<p class="note">Next step toward production: a backend with sign-in, roles, a database, server-side validation and real downloadable lesson packs.</p></details>`};
+/* teacher insight */
+function tsum(){const st=students(),last={};allRes().forEach(r=>last[r.name]=r);
+ const act=st.filter(x=>x.last&&Date.now()-new Date(x.last)<6048e5).length,sc=Object.values(last).map(r=>r.pct),avg=sc.length?Math.round(sc.reduce((a,b)=>a+b,0)/sc.length):null;
+ const risk=st.filter(x=>(x.score!==null&&x.score<40)||x.open>=2),W=weakData().slice(0,3),open=(S.doubts||[]).filter(d=>d.status!=='Resolved').length;
+ const ev=[];(S.logins||[]).forEach(l=>ev.push([l.t,l.name+': '+l.type]));(S.doubts||[]).forEach(d=>ev.push([d.t,d.name+' asked: '+d.q.slice(0,60)]));allRes().forEach(r=>ev.push([r.iso||'',r.name+' scored '+r.pct+'% ('+r.level+')']));
+ ev.sort((a,b)=>String(b[0]).localeCompare(String(a[0])));
+ const hist=allRes().reduce((m,r)=>((m[r.name]=m[r.name]||[]).push(r.pct),m),{});
+ return `<h2>Class overview</h2><div class="grid"><div class="card"><h3>Learners</h3><p class="kpi">${st.length}</p><p class="note">${act} active in the last 7 days</p></div>
+<div class="card"><h3>Average score</h3><p class="kpi">${avg===null?'n/a':avg+'%'}</p><p class="note">Latest diagnostic per learner</p></div>
+<div class="card"><h3>At risk</h3><p class="kpi">${risk.length}</p><p class="note">${risk.map(x=>esc(x.name)).join(', ')||'No learner flagged'}. Flagged: score under 40% or 2+ open doubts.</p></div>
+<div class="card"><h3>Pending doubts</h3><p class="kpi">${open}</p></div></div>
+<div class="card"><h3>Common weak topics</h3><p>${W.map(t=>esc(TOP[t.k]||t.k)+' ('+t.stu.size+' learner'+(t.stu.size===1?'':'s')+', '+t.mist+' misses)').join('; ')||'None recorded yet.'}</p></div>
+<div class="card"><h3>Assessment history</h3>${Object.keys(hist).length?'<div class="scroll"><table><thead><tr><th>Learner</th><th>Scores, oldest to newest</th><th>Trend</th></tr></thead><tbody>'+Object.entries(hist).map(([n,a])=>`<tr><td>${esc(n)}</td><td>${a.join('% , ')}%</td><td>${a.length<2?'First attempt':a[a.length-1]>a[0]?'Improving':a[a.length-1]<a[0]?'Falling':'Steady'}</td></tr>`).join('')+'</tbody></table></div>':'<p class="note">No diagnostic results yet.</p>'}</div>
+<div class="card"><h3>Recent activity</h3><ul class="l">${ev.slice(0,8).map(e=>`<li><span class="note">${esc(fmt(e[0]))}</span> ${esc(e[1])}</li>`).join('')||'<li class="note">No activity yet.</li>'}</ul><div class="row noprint"><button class="btn alt" onclick="document.getElementById('dlrep')&&document.getElementById('dlrep').click()">Export class report (CSV)</button></div></div>`}
+const T1=Teacher;Teacher=function(){return T1().replace('<h1>Teacher dashboard</h1>','<h1>Teacher dashboard</h1>'+tsum())};
+/* real downloadable lesson notes */
+MX.notes=k=>{const ks=k==='all'?Object.keys(SUB):[k];
+ const body=ks.map(s=>`<h1>${SUB[s].n}</h1>`+SUB[s].l.map(l=>`<h2>${l[0]}</h2>${l[1]}`).join('')).join('')+(k==='all'?'<h1>Foundations</h1>'+KB.slice(0,ORDER.length).map(e=>`<h2>${e[1]}</h2><p>${e[2]}</p>`).join(''):'');
+ const html=`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LearnBridge lesson notes</title><style>body{font:17px/1.6 system-ui,sans-serif;max-width:720px;margin:auto;padding:20px;color:#0E1A33}pre{background:#E8EFFD;padding:10px;overflow:auto}h1{color:#1D4ED8}</style></head><body>${body}</body></html>`;
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='learnbridge-notes-'+k+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+MX.goAct=k=>{AF.k=k;go('Action')};
+const O1=Offline;Offline=function(){return O1().replace(/(<h1[^>]*>.*?<\/h1>)/,'$1<div class="card sim"><b>What "Saved" means here.</b> Saved lessons are text kept in this browser\'s storage and sync is queued locally. They are not separate files and are not uploaded anywhere. For a file that opens without this app, download the notes below.<div class="row" style="margin-top:8px"><button class="btn" onclick="MX.notes(\'all\')">Download all lesson notes (.html file)</button></div></div>')};
+const S1=Subjects;Subjects=function(){const h=S1();if(!sub)return h;const ac={math:'math',py:'prog',java:'prog'}[sub];
+ return h+`<div class="card"><h3>After the lessons</h3><p><b>Checkpoint:</b> a short practice quiz on ${SUB[sub].n}.</p><div class="row"><button class="btn" data-p="${sub}">Take the checkpoint</button><button class="btn alt" onclick="MX.notes('${sub}')">Download lesson notes</button>${ac?`<button class="btn alt" onclick="MX.goAct('${ac}')">Try a real-world activity</button>`:''}</div></div>`};
+
+})();
+
+render();
+</script></body></html>
